@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Program Development & Python Learning Hub — Chapter 11</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre, textarea.code-area {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .code-area {
+      tab-size: 4;
+      line-height: 1.6;
+    }
+    .pdlc-node {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .pdlc-node:hover {
+      transform: translateY(-2px);
+    }
+    .flow-node-active {
+      filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.55));
+      stroke: #4f46e5 !important;
+      stroke-width: 3.5px !important;
+    }
+    .code-line-active {
+      background-color: rgba(79, 70, 229, 0.28);
+      border-left: 3px solid #818cf8;
+    }
+    .nav-link-active {
+      color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #0f172a;
+    }
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+      background: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold text-slate-900 text-base tracking-tight block">PyDev Studio</span>
+            <span class="text-[11px] font-medium text-slate-500 block">Ch. 11 Program Development</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-600" aria-label="Primary">
+          <a href="#intro" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">1. Intro &amp; PDLC</a>
+          <a href="#ipo" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">2. IPO</a>
+          <a href="#editor" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">3. Editor</a>
+          <a href="#fundamentals" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">4. Python Basics</a>
+          <a href="#exercises" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">5. Exercises</a>
+          <a href="#flowchart" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">6. Flowchart</a>
+          <a href="#videos" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">7. Videos</a>
+          <a href="#quiz" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">8. Quiz</a>
+          <a href="#chatbot" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">9. AI Tutor</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <span id="runtime-badge-nav" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span>Loading Pyodide…</span>
+          </span>
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Toggle navigation menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold text-slate-700">
+        <a href="#intro" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">1. Intro &amp; PDLC</a>
+        <a href="#ipo" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">2. IPO Model</a>
+        <a href="#editor" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">3. Code Editor</a>
+        <a href="#fundamentals" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">4. Python Basics</a>
+        <a href="#exercises" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">5. Exercises</a>
+        <a href="#flowchart" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">6. Flowchart</a>
+        <a href="#videos" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">7. Video Center</a>
+        <a href="#quiz" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">8. Quiz (10 Qs)</a>
+        <a href="#chatbot" class="mobile-nav-link px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700">9. AI Tutor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Assignment 13 · Chapter 11: Program Development
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Interactive Program Development &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Python Learning Hub</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Explore every stage of the Program Development Life Cycle, trace Input–Process–Output data flows, write and execute real Python code in your browser, visualize algorithms step by step, and test your skills with interactive exercises, videos, a 10-question quiz, and an AI Python Tutor.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#editor" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Launch Python Editor
+            </a>
+            <a href="#exercises" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+              Practice 5 Exercises
+            </a>
+            <a href="#chatbot" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-semibold text-sm border border-emerald-400/30 transition">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+              Ask AI Tutor
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-700/80 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">hello_python.py</span>
+              <span class="text-[11px] font-semibold text-emerald-400">Python 3</span>
+            </div>
+            <pre class="p-5 text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed"><code><span class="text-slate-500"># Input -&gt; Process -&gt; Output</span>
+<span class="text-sky-300">name</span> = <span class="text-amber-300">input</span>(<span class="text-emerald-300">"Enter your name: "</span>)
+<span class="text-amber-300">print</span>(<span class="text-emerald-300">"Hello,"</span>, <span class="text-sky-300">name</span>)
+
+<span class="text-slate-500"># Sample Output:</span>
+<span class="text-emerald-400">&gt; Enter your name: Jordan</span>
+<span class="text-emerald-400">&gt; Hello, Jordan</span></code></pre>
+            <div class="grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 bg-slate-900/70 text-center py-3">
+              <div>
+                <div class="text-lg font-bold text-white">7 Stages</div>
+                <div class="text-[11px] text-slate-400">PDLC Visual</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold text-sky-400">5 Labs</div>
+                <div class="text-[11px] text-slate-400">Live Python</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold text-emerald-400">10 Qs</div>
+                <div class="text-[11px] text-slate-400">Graded Quiz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 1: INTRODUCTION TO PROGRAM DEVELOPMENT                    -->
+    <!-- =================================================================== -->
+    <section id="intro" class="scroll-mt-20 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Introduction to Program Development</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Core concepts and the seven-stage Program Development Life Cycle (PDLC).</p>
+        </div>
+      </div>
+
+      <!-- 5 Core Concept Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg">1. What is Program Development?</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Program development is the structured, step-by-step process of planning, designing, coding, testing, documenting, and maintaining software to solve a specific problem reliably and efficiently.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg">2. What is a Computer Program?</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            A computer program is an ordered sequence of precise instructions written in a programming language that tells a computer how to accept input, process data, and produce meaningful output.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+            <i data-lucide="file-code-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg">3. What is a Programming Language?</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            A programming language (such as Python, JavaScript, or C++) is a formal vocabulary and set of syntax rules that lets humans write instructions that a compiler or interpreter translates into machine code.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg">4. Why is Programming Important?</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Programming powers modern society—from healthcare, banking, and education to AI and smartphones. It automates repetitive tasks, analyzes massive datasets, and builds logical problem-solving skills.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition md:col-span-2">
+          <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4">
+            <i data-lucide="git-branch" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg">5. Major Steps in Developing a Program</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Professional developers rarely jump straight into writing code. Instead, they follow the <strong>Program Development Life Cycle (PDLC)</strong>: identifying the problem, analyzing inputs/outputs, designing an algorithm and flowchart, writing code, testing and debugging errors, and maintaining documentation as requirements evolve. Click any stage in the interactive cycle below to inspect it.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive PDLC Visual Diagram -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Program Development Life Cycle (PDLC) Diagram</h3>
+            <p class="text-sm text-slate-500">Click any of the 7 stages to inspect its goal, activities, and real-world example.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full self-start sm:self-auto">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Iterative Cycle
+          </span>
+        </div>
+
+        <!-- Visual Flow Strip (Responsive Grid + Cycle Connector) -->
+        <div id="pdlc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 mb-6"></div>
+
+        <!-- Stage Detail Panel -->
+        <div id="pdlc-detail" class="rounded-xl bg-slate-50 border border-slate-200 p-5 sm:p-6 transition"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 2: INPUT, PROCESS, AND OUTPUT (IPO)                       -->
+    <!-- =================================================================== -->
+    <section id="ipo" class="scroll-mt-20 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 2</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Input, Process, and Output (IPO)</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">Every computer program follows three fundamental stages: accepting data, transforming it, and displaying results.</p>
+      </div>
+
+      <!-- IPO Visual Diagram + Primary Example -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="grid md:grid-cols-3 gap-4 items-stretch">
+          <!-- Input -->
+          <div class="relative rounded-2xl bg-sky-50 border-2 border-sky-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-600 text-white">1. INPUT</span>
+                <i data-lucide="keyboard" class="w-5 h-5 text-sky-600"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg">Receive Data</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Information entered by a user or received by a program. Python's <code class="bg-white px-1.5 py-0.5 rounded text-sky-700 font-semibold">input()</code> asks the user for their name and stores it in the variable <code class="bg-white px-1.5 py-0.5 rounded text-sky-700 font-semibold">name</code>.
+              </p>
+            </div>
+            <pre class="mt-4 p-3 rounded-xl bg-slate-900 text-sky-300 text-xs overflow-x-auto"><code>name = input("Enter your name: ")</code></pre>
+          </div>
+
+          <!-- Process -->
+          <div class="relative rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">2. PROCESS</span>
+                <i data-lucide="settings" class="w-5 h-5 text-indigo-600"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg">Transform Data</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Operations performed using available data—such as calculations, comparisons, or combining strings. Here, Python takes the stored <code class="bg-white px-1.5 py-0.5 rounded text-indigo-700 font-semibold">name</code> and builds a personalized greeting.
+              </p>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-slate-900 text-indigo-300 text-xs font-mono">
+              Combine "Hello," + space + name
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div class="relative rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">3. OUTPUT</span>
+                <i data-lucide="monitor" class="w-5 h-5 text-emerald-600"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg">Display Result</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Information displayed or returned by the program. Python's <code class="bg-white px-1.5 py-0.5 rounded text-emerald-700 font-semibold">print()</code> outputs the final personalized greeting to the user's screen.
+              </p>
+            </div>
+            <pre class="mt-4 p-3 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto"><code>print("Hello,", name)</code></pre>
+          </div>
+        </div>
+
+        <!-- Visual Flow Arrow Banner -->
+        <div class="hidden md:flex items-center justify-center gap-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800">User Data (Input)</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">CPU / Logic (Process)</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Screen Result (Output)</span>
+        </div>
+
+        <!-- Interactive IPO Simulator (Primary + 3 Real-World Examples) -->
+        <div class="border-t border-slate-200 pt-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Interactive IPO Simulator (4 Real-World Examples)</h3>
+              <p class="text-sm text-slate-500">Choose a program, enter sample data, and watch Input → Process → Output update live.</p>
+            </div>
+            <div id="ipo-tabs" class="flex flex-wrap gap-2">
+              <button type="button" data-ipo="greeting" class="ipo-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Personalized Greeting</button>
+              <button type="button" data-ipo="calculator" class="ipo-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Simple Calculator</button>
+              <button type="button" data-ipo="grade" class="ipo-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Student Grade</button>
+              <button type="button" data-ipo="shopping" class="ipo-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Shopping Total</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-5 items-start">
+            <!-- Input Form -->
+            <div class="lg:col-span-4 bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+              <div class="flex items-center gap-2 text-sky-700 font-bold text-sm">
+                <i data-lucide="edit-3" class="w-4 h-4"></i> Sample Input Data
+              </div>
+              <div id="ipo-inputs" class="space-y-3"></div>
+            </div>
+
+            <!-- Live Process & Output -->
+            <div class="lg:col-span-4 space-y-4">
+              <div class="bg-indigo-50/70 rounded-xl p-5 border border-indigo-200">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm mb-2">
+                  <i data-lucide="cpu" class="w-4 h-4"></i> Processing Step
+                </div>
+                <p id="ipo-process-text" class="text-sm text-slate-800 font-mono leading-relaxed"></p>
+              </div>
+              <div class="bg-emerald-50/80 rounded-xl p-5 border border-emerald-200">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm mb-2">
+                  <i data-lucide="terminal" class="w-4 h-4"></i> Program Output
+                </div>
+                <pre id="ipo-output-text" class="text-sm font-mono font-semibold text-emerald-950 whitespace-pre-wrap"></pre>
+              </div>
+            </div>
+
+            <!-- Matching Python Code -->
+            <div class="lg:col-span-4 bg-slate-900 rounded-xl p-5 text-slate-100 border border-slate-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Equivalent Python Code</span>
+                <button type="button" id="ipo-try-editor-btn" class="text-xs font-semibold text-indigo-300 hover:text-indigo-200 inline-flex items-center gap-1">
+                  Open in Editor <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <pre id="ipo-code-preview" class="text-xs text-slate-200 overflow-x-auto leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 3: INTERACTIVE PYTHON CODE EDITOR                         -->
+    <!-- =================================================================== -->
+    <section id="editor" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Interactive Python Code Editor</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Write, edit, and execute real Python programs directly in your browser.</p>
+        </div>
+        <div id="runtime-badge-editor" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Initializing Pyodide… (Instant Simulator Ready)</span>
+        </div>
+      </div>
+
+      <!-- Instructions Banner -->
+      <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+        <div class="text-sm text-indigo-950 space-y-1">
+          <p class="font-semibold">How to use the Python Code Editor:</p>
+          <p class="text-indigo-900/80">
+            1) Pick one of the 4 runnable examples below or write your own Python code. 2) If your program uses <code class="bg-white/80 px-1 rounded">input()</code>, enter each input value on its own line in the <strong>Program Input (stdin)</strong> box. 3) Click <strong>Run Code</strong> to see live output, or <strong>Reset</strong> to restore the starter code.
+          </p>
+        </div>
+      </div>
+
+      <!-- Preset Examples Bar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Examples:</span>
+        <button type="button" data-preset="greeting" class="editor-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">1. Personalized Greeting (Starter)</button>
+        <button type="button" data-preset="temp" class="editor-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">2. Celsius to Fahrenheit</button>
+        <button type="button" data-preset="sumloop" class="editor-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">3. Loop Sum Calculator</button>
+        <button type="button" data-preset="gradefunc" class="editor-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">4. Grade Evaluator Function</button>
+      </div>
+
+      <!-- Editor + Output Layout -->
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
+            <span class="text-xs font-mono font-semibold text-slate-300 flex items-center gap-2">
+              <i data-lucide="file-code" class="w-4 h-4 text-sky-400"></i> main.py
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="editor-reset-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+              </button>
+              <button type="button" id="editor-run-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Run Code
+              </button>
+            </div>
+          </div>
+          <textarea id="main-code-editor" rows="12" spellcheck="false" class="code-area w-full bg-slate-900 text-slate-100 p-4 text-sm focus:outline-none resize-y"></textarea>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- Stdin Box -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="main-stdin" class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                <i data-lucide="keyboard" class="w-3.5 h-3.5 text-sky-600"></i> Program Input (stdin — 1 value per line)
+              </label>
+            </div>
+            <textarea id="main-stdin" rows="3" spellcheck="false" placeholder="Enter values for input() calls, one per line..." class="code-area w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <!-- Console Output -->
+          <div class="bg-slate-950 rounded-2xl border border-slate-800 shadow-lg flex-1 flex flex-col min-h-[210px] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-mono font-semibold text-emerald-400 flex items-center gap-1.5">
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Console Output
+              </span>
+              <button type="button" id="editor-clear-btn" class="text-xs text-slate-400 hover:text-slate-200 transition">Clear</button>
+            </div>
+            <pre id="main-code-output" class="p-4 text-sm font-mono text-slate-200 whitespace-pre-wrap flex-1 overflow-y-auto">Click "Run Code" to execute your Python program.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 4: PYTHON PROGRAMMING FUNDAMENTALS                        -->
+    <!-- =================================================================== -->
+    <section id="fundamentals" class="scroll-mt-20 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 4</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Python Programming Fundamentals</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">Explore six core building blocks of Python—each paired with a live, runnable code example.</p>
+      </div>
+
+      <!-- Topic Tabs -->
+      <div id="fundamentals-tabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Active Topic Display -->
+      <div id="fundamentals-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 5: INTERACTIVE PYTHON PROGRAMMING EXERCISES               -->
+    <!-- =================================================================== -->
+    <section id="exercises" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 5</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Interactive Python Programming Exercises</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Solve five hands-on challenges, run your code, and verify your output against expected results.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start sm:self-auto">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          Completed: <span id="ex-completed-count">0</span> / 5
+        </div>
+      </div>
+
+      <!-- Exercise Selector Pills -->
+      <div id="exercise-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+
+      <!-- Active Exercise Workspace -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-200 bg-slate-50/70 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="ex-title" class="text-xl font-bold text-slate-900"></h3>
+            <span id="ex-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Not Checked</span>
+          </div>
+          <p id="ex-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Sample Input</div>
+              <pre id="ex-sample-in" class="text-xs font-mono text-slate-800 whitespace-pre-wrap"></pre>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Expected Output</div>
+              <pre id="ex-expected-out" class="text-xs font-mono text-slate-800 whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+          <div id="ex-hint-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Code Area -->
+          <div class="lg:col-span-7 bg-slate-900 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-950 border-b border-slate-800">
+              <span class="text-xs font-mono text-slate-400">exercise_solution.py</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="ex-hint-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition">Hint</button>
+                <button type="button" id="ex-solution-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">Load Solution</button>
+                <button type="button" id="ex-reset-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Reset</button>
+                <button type="button" id="ex-run-btn" class="inline-flex items-center gap-1 px-3.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Run &amp; Test
+                </button>
+              </div>
+            </div>
+            <textarea id="ex-code-editor" rows="11" spellcheck="false" class="code-area w-full bg-slate-900 text-slate-100 p-4 text-sm focus:outline-none resize-y flex-1"></textarea>
+          </div>
+
+          <!-- Test Input & Output -->
+          <div class="lg:col-span-5 p-5 flex flex-col gap-4 bg-white">
+            <div>
+              <label for="ex-stdin" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Test Input (1 value per line)</label>
+              <textarea id="ex-stdin" rows="3" spellcheck="false" class="code-area w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Program Output</div>
+              <pre id="ex-output" class="flex-1 min-h-[140px] rounded-xl bg-slate-950 text-emerald-300 p-4 text-xs font-mono whitespace-pre-wrap overflow-y-auto">Run your solution to see output and check if it passes.</pre>
+            </div>
+            <div id="ex-feedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 6: FLOWCHART AND ALGORITHM VISUALIZATION                  -->
+    <!-- =================================================================== -->
+    <section id="flowchart" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 6</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Flowchart &amp; Algorithm Visualization</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Step through standard flowchart symbols synchronized line-by-line with Python code.</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-flow="evenodd" class="flow-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Even or Odd (Required)</button>
+          <button type="button" data-flow="grade" class="flow-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Student Grade (Bonus)</button>
+        </div>
+      </div>
+
+      <!-- Symbol Legend -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center gap-3">
+          <svg width="44" height="28" viewBox="0 0 44 28" class="shrink-0">
+            <rect x="2" y="3" width="40" height="22" rx="11" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Oval (Terminator)</div>
+            <div class="text-[11px] text-slate-500">Marks Start or End</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center gap-3">
+          <svg width="44" height="28" viewBox="0 0 44 28" class="shrink-0">
+            <polygon points="8,3 42,3 36,25 2,25" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Parallelogram</div>
+            <div class="text-[11px] text-slate-500">Input or Output data</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center gap-3">
+          <svg width="44" height="28" viewBox="0 0 44 28" class="shrink-0">
+            <polygon points="22,2 42,14 22,26 2,14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Diamond (Decision)</div>
+            <div class="text-[11px] text-slate-500">True / False branch</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center gap-3">
+          <svg width="44" height="28" viewBox="0 0 44 28" class="shrink-0">
+            <rect x="3" y="4" width="38" height="20" rx="3" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Rectangle (Process)</div>
+            <div class="text-[11px] text-slate-500">Calculation / action</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flowchart + Synced Code -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+          <div class="flex items-center gap-3">
+            <label for="flow-test-input" id="flow-input-label" class="text-sm font-semibold text-slate-700">Test Number:</label>
+            <input id="flow-test-input" type="number" value="14" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="flow-step-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              <i data-lucide="step-forward" class="w-4 h-4"></i> Next Step
+            </button>
+            <button type="button" id="flow-auto-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              <i data-lucide="play-circle" class="w-4 h-4"></i> Auto Trace
+            </button>
+            <button type="button" id="flow-reset-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- SVG Diagram -->
+          <div class="lg:col-span-7 flex justify-center bg-slate-50 rounded-xl border border-slate-200 p-4 overflow-x-auto">
+            <div id="flowchart-svg-container" class="w-full max-w-lg"></div>
+          </div>
+
+          <!-- Synchronized Python Code & Execution Trace -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800">
+              <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">
+                Synchronized Python Code
+              </div>
+              <div id="flowchart-code-lines" class="p-3 font-mono text-xs sm:text-sm text-slate-200 space-y-1"></div>
+            </div>
+
+            <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-200 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Live Execution Trace</div>
+              <p id="flowchart-trace-msg" class="text-sm text-slate-800 leading-relaxed">
+                Click <strong>Next Step</strong> or <strong>Auto Trace</strong> to watch the algorithm execute.
+              </p>
+              <div id="flowchart-var-box" class="text-xs font-mono bg-white rounded-lg p-2.5 border border-indigo-100 text-slate-700">
+                Variables: (not started)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 7: PROGRAM DEVELOPMENT EDUCATIONAL VIDEO CENTER           -->
+    <!-- =================================================================== -->
+    <section id="videos" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 7</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Program Development Educational Video Center</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Curated tutorials organized by topic with structured "What I Learned" takeaways.</p>
+        </div>
+        <div id="video-filter-bar" class="flex flex-wrap gap-2">
+          <button type="button" data-topic="all" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">All Topics (6)</button>
+          <button type="button" data-topic="pdlc" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Program Development</button>
+          <button type="button" data-topic="basics" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Variables &amp; I/O</button>
+          <button type="button" data-topic="control" class="video-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Conditionals &amp; Loops</button>
+        </div>
+      </div>
+
+      <div id="video-grid" class="grid md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 8: INTERACTIVE PYTHON PROGRAMMING QUIZ                    -->
+    <!-- =================================================================== -->
+    <section id="quiz" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 8</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Interactive Python Programming Quiz</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">10 multiple-choice questions covering all Chapter 11 topics with instant feedback and explanations.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-bold text-slate-700">Score: <span id="quiz-live-score" class="text-indigo-600">0</span> / 10</span>
+          <button type="button" id="quiz-restart-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Restart Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Quiz Score Summary Banner (Shown when all 10 answered) -->
+      <div id="quiz-summary" class="hidden rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 text-white p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-100">Quiz Completed</div>
+          <h3 id="quiz-summary-title" class="text-2xl font-extrabold mt-1"></h3>
+          <p id="quiz-summary-msg" class="text-sm text-indigo-100 mt-1"></p>
+        </div>
+        <button type="button" id="quiz-summary-restart" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shrink-0">
+          Try Again
+        </button>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-container" class="space-y-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT 9: AI PROGRAMMING CHATBOT                                 -->
+    <!-- =================================================================== -->
+    <section id="chatbot" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Component 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">AI Programming Tutor Chatbot</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Ask Python concepts, paste code for a line-by-line walkthrough, or debug common errors.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="chat-settings-toggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Optional API Key
+          </button>
+          <button type="button" id="chat-clear-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Client-Side API Key Drawer (Never hardcoded) -->
+      <div id="chat-api-drawer" class="hidden bg-slate-100 border border-slate-200 rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-800">Optional Gemini API Key (Stored Only in Your Browser)</span>
+          <span id="chat-mode-label" class="text-xs font-semibold text-emerald-700">Active: Built-in Intelligent Python Tutor</span>
+        </div>
+        <p class="text-xs text-slate-600">
+          This chatbot works immediately with zero API key using its built-in Python tutor &amp; code analyzer. To optionally connect live Gemini responses, paste your own key below—it is saved only to your browser's local storage and never exposed in source code.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <input id="chat-api-key-input" type="password" placeholder="Optional: AIza..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="button" id="chat-api-save-btn" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition">Save Key</button>
+          <button type="button" id="chat-api-remove-btn" class="px-3.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition">Use Built-in Only</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Quick Test Questions (5 Required Test Prompts) -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Quick-Test Programming Questions (Click to Ask):</div>
+          <div id="chat-quick-prompts" class="flex flex-wrap gap-2">
+            <button type="button" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">Explain variables and data types in Python</button>
+            <button type="button" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">How does Input, Process, and Output work?</button>
+            <button type="button" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">Why do I get TypeError when adding input() numbers?</button>
+            <button type="button" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">Explain for loops vs while loops with an example</button>
+            <button type="button" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">Walk me through the Even or Odd exercise step by step</button>
+          </div>
+        </div>
+
+        <!-- Messages Feed -->
+        <div id="chat-messages" class="chat-scroll h-96 overflow-y-auto p-5 space-y-4 bg-slate-50/40"></div>
+
+        <!-- Chat Input Bar -->
+        <form id="chat-form" class="p-4 bg-white border-t border-slate-200 flex gap-2.5 items-center">
+          <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about Python syntax, errors, functions, exercises, or paste a line of code..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" id="chat-send-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shrink-0">
+            <span>Send</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2 text-slate-200 font-semibold">
+        <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i>
+        <span>Assignment 13 — Chapter 11: Program Development &amp; Python Learning Website</span>
+      </div>
+      <p>Built with HTML5, Tailwind CSS, Pyodide WebAssembly Python, and Interactive Visualizations.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 0. SAFE STORAGE & TOAST HELPER
+    // =========================================================================
+    function safeGetStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) { /* ignore storage errors in restricted frames */ }
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 1. PYTHON EXECUTION ENGINE (PYODIDE + CLEARLY LABELED JS FALLBACK)
+    // =========================================================================
+    let pyodideInstance = null;
+    let pyodideReady = false;
+    let pyodideFailed = false;
+
+    function updateRuntimeBadges(mode) {
+      const navBadge = document.getElementById('runtime-badge-nav');
+      const edBadge = document.getElementById('runtime-badge-editor');
+      if (mode === 'pyodide') {
+        const html = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Pyodide Python 3.11 (Live Browser Runtime)</span>';
+        const navHtml = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Pyodide Ready</span>';
+        if (edBadge) {
+          edBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto';
+          edBadge.innerHTML = html;
+        }
+        if (navBadge) {
+          navBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          navBadge.innerHTML = navHtml;
+        }
+      } else if (mode === 'fallback') {
+        const html = '<span class="w-2 h-2 rounded-full bg-sky-500"></span><span>Simulated Python Engine (Offline Fallback)</span>';
+        const navHtml = '<span class="w-2 h-2 rounded-full bg-sky-500"></span><span>Simulated Python</span>';
+        if (edBadge) {
+          edBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 self-start sm:self-auto';
+          edBadge.innerHTML = html;
+        }
+        if (navBadge) {
+          navBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200';
+          navBadge.innerHTML = navHtml;
+        }
+      }
+    }
+
+    function initPyodide() {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+      script.async = true;
+      const timeout = setTimeout(() => {
+        if (!pyodideReady) {
+          pyodideFailed = true;
+          updateRuntimeBadges('fallback');
+        }
+      }, 15000);
+
+      script.onload = async () => {
+        try {
+          if (typeof loadPyodide === 'function') {
+            pyodideInstance = await loadPyodide({
+              indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+            });
+            pyodideReady = true;
+            clearTimeout(timeout);
+            updateRuntimeBadges('pyodide');
+          } else {
+            pyodideFailed = true;
+            updateRuntimeBadges('fallback');
+          }
+        } catch (err) {
+          pyodideFailed = true;
+          clearTimeout(timeout);
+          updateRuntimeBadges('fallback');
+        }
+      };
+      script.onerror = () => {
+        pyodideFailed = true;
+        clearTimeout(timeout);
+        updateRuntimeBadges('fallback');
+      };
+      document.head.appendChild(script);
+    }
+
+    async function runPythonCode(code, stdinText) {
+      const stdinLines = (stdinText || '').replace(/\r\n/g, '\n').split('\n');
+      if (pyodideReady && pyodideInstance) {
+        try {
+          pyodideInstance.globals.set('_js_stdin_lines', stdinLines);
+          pyodideInstance.globals.set('_js_user_code', code);
+          const runner = `
+import sys, io, builtins, traceback
+_out = io.StringIO()
+_stdin_list = list(_js_stdin_lines)
+_stdin_idx = [0]
+def _custom_input(prompt=""):
+    if prompt:
+        _out.write(str(prompt))
+    if _stdin_idx[0] < len(_stdin_list):
+        val = _stdin_list[_stdin_idx[0]]
+        _stdin_idx[0] += 1
+    else:
+        val = ""
+    _out.write(str(val) + "\\n")
+    return str(val)
+
+_old_stdout = sys.stdout
+_old_input = builtins.input
+sys.stdout = _out
+builtins.input = _custom_input
+_err = ""
+try:
+    _ns = {"__name__": "__main__"}
+    exec(_js_user_code, _ns)
+except Exception as e:
+    _err = f"{type(e).__name__}: {e}"
+finally:
+    sys.stdout = _old_stdout
+    builtins.input = _old_input
+(_out.getvalue(), _err)
+`;
+          const res = await pyodideInstance.runPythonAsync(runner);
+          const jsRes = res.toJs();
+          return { output: jsRes[0] || '', error: jsRes[1] || '', engine: 'Pyodide Python 3.11' };
+        } catch (err) {
+          return { output: '', error: String(err), engine: 'Pyodide Python 3.11' };
+        }
+      }
+      // Fallback: Built-in JavaScript Python-subset interpreter
+      return runSimulatedPython(code, stdinLines);
+    }
+
+    // Lightweight, accurate Python-subset simulator for offline / instant execution
+    function runSimulatedPython(code, stdinLines) {
+      const out = [];
+      let stdinIdx = 0;
+      const lines = code.replace(/\r\n/g, '\n').split('\n');
+      const globalEnv = {};
+      const functions = {};
+      let steps = 0;
+      const MAX_STEPS = 4000;
+
+      function pyStr(val) {
+        if (val === true) return 'True';
+        if (val === false) return 'False';
+        if (val === null || val === undefined) return 'None';
+        if (Array.isArray(val)) return '[' + val.map(v => typeof v === 'string' ? `'${v}'` : pyStr(v)).join(', ') + ']';
+        return String(val);
+      }
+
+      function splitArgs(argStr) {
+        const args = [];
+        let cur = '';
+        let depth = 0;
+        let quote = null;
+        for (let i = 0; i < argStr.length; i++) {
+          const ch = argStr[i];
+          if (quote) {
+            cur += ch;
+            if (ch === quote && argStr[i - 1] !== '\\') quote = null;
+          } else {
+            if (ch === '"' || ch === "'") { quote = ch; cur += ch; }
+            else if (ch === '(' || ch === '[' || ch === '{') { depth++; cur += ch; }
+            else if (ch === ')' || ch === ']' || ch === '}') { depth--; cur += ch; }
+            else if (ch === ',' && depth === 0) { args.push(cur.trim()); cur = ''; }
+            else cur += ch;
+          }
+        }
+        if (cur.trim() !== '') args.push(cur.trim());
+        return args;
+      }
+
+      function evalExpr(expr, env) {
+        expr = expr.trim();
+        if (!expr) return '';
+        if (expr === 'True') return true;
+        if (expr === 'False') return false;
+        if (expr === 'None') return null;
+
+        // f-string support: f"..." or f'...'
+        if ((expr.startsWith('f"') && expr.endsWith('"')) || (expr.startsWith("f'") && expr.endsWith("'"))) {
+          const inner = expr.slice(2, -1);
+          return inner.replace(/\{([^}]+)\}/g, (_, sub) => {
+            const parts = sub.split(':');
+            const val = evalExpr(parts[0], env);
+            if (parts[1] && parts[1].endsWith('f')) {
+              const dec = parseInt(parts[1].replace(/[^0-9]/g, ''), 10);
+              if (!isNaN(dec) && typeof val === 'number') return val.toFixed(dec);
+            }
+            return pyStr(val);
+          });
+        }
+
+        // Plain string literal (only if entire expr is one string)
+        if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) {
+          const q = expr[0];
+          let closedEarly = false;
+          for (let i = 1; i < expr.length - 1; i++) {
+            if (expr[i] === q && expr[i - 1] !== '\\') { closedEarly = true; break; }
+          }
+          if (!closedEarly) return expr.slice(1, -1).replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+        }
+
+        // List literal
+        if (expr.startsWith('[') && expr.endsWith(']')) {
+          const inner = expr.slice(1, -1).trim();
+          if (!inner) return [];
+          return splitArgs(inner).map(a => evalExpr(a, env));
+        }
+
+        // Function call check at top level: name(args)
+        const fnMatch = expr.match(/^([A-Za-z_][A-Za-z0-9_]*)\(([\s\S]*)\)$/);
+        if (fnMatch) {
+          // Verify parens match the outer pair
+          let d = 0, q = null, outerOnly = true;
+          const body = fnMatch[2];
+          for (let i = 0; i < body.length; i++) {
+            const c = body[i];
+            if (q) { if (c === q && body[i - 1] !== '\\') q = null; }
+            else {
+              if (c === '"' || c === "'") q = c;
+              else if (c === '(') d++;
+              else if (c === ')') { d--; if (d < 0) { outerOnly = false; break; } }
+            }
+          }
+          if (outerOnly && d === 0) {
+            const fnName = fnMatch[1];
+            const rawArgs = splitArgs(body);
+            if (fnName === 'input') {
+              const promptTxt = rawArgs.length ? pyStr(evalExpr(rawArgs[0], env)) : '';
+              const val = stdinIdx < stdinLines.length ? stdinLines[stdinIdx++] : '';
+              out.push(promptTxt + val);
+              return String(val);
+            }
+            if (fnName === 'int') {
+              const v = evalExpr(rawArgs[0], env);
+              const n = parseInt(v, 10);
+              if (isNaN(n)) throw new Error(`ValueError: invalid literal for int(): '${v}'`);
+              return n;
+            }
+            if (fnName === 'float') {
+              const v = evalExpr(rawArgs[0], env);
+              const n = parseFloat(v);
+              if (isNaN(n)) throw new Error(`ValueError: could not convert string to float: '${v}'`);
+              return n;
+            }
+            if (fnName === 'str') return pyStr(evalExpr(rawArgs[0], env));
+            if (fnName === 'bool') return Boolean(evalExpr(rawArgs[0], env));
+            if (fnName === 'len') {
+              const v = evalExpr(rawArgs[0], env);
+              return v.length;
+            }
+            if (fnName === 'abs') return Math.abs(evalExpr(rawArgs[0], env));
+            if (fnName === 'round') {
+              const v = evalExpr(rawArgs[0], env);
+              const digits = rawArgs[1] ? evalExpr(rawArgs[1], env) : 0;
+              return Number(v.toFixed(digits));
+            }
+            if (fnName === 'type') {
+              const v = evalExpr(rawArgs[0], env);
+              if (typeof v === 'boolean') return "<class 'bool'>";
+              if (typeof v === 'number') return Number.isInteger(v) ? "<class 'int'>" : "<class 'float'>";
+              if (typeof v === 'string') return "<class 'str'>";
+              if (Array.isArray(v)) return "<class 'list'>";
+              return "<class 'object'>";
+            }
+            if (fnName === 'range') {
+              const nums = rawArgs.map(a => Number(evalExpr(a, env)));
+              let start = 0, stop = 0, step = 1;
+              if (nums.length === 1) { stop = nums[0]; }
+              else if (nums.length === 2) { start = nums[0]; stop = nums[1]; }
+              else if (nums.length >= 3) { start = nums[0]; stop = nums[1]; step = nums[2]; }
+              const arr = [];
+              if (step > 0) { for (let k = start; k < stop && arr.length < 1000; k += step) arr.push(k); }
+              else if (step < 0) { for (let k = start; k > stop && arr.length < 1000; k += step) arr.push(k); }
+              return arr;
+            }
+            if (functions[fnName]) {
+              const fnDef = functions[fnName];
+              const localEnv = Object.assign({}, globalEnv);
+              fnDef.params.forEach((p, idx) => {
+                localEnv[p] = idx < rawArgs.length ? evalExpr(rawArgs[idx], env) : undefined;
+              });
+              const ret = execBlock(fnDef.body, localEnv);
+              return ret && ret.__return ? ret.value : null;
+            }
+          }
+        }
+
+        // Convert Python expression to safe JS expression
+        // Handle nested function calls by evaluating inner known calls first via helper
+        const scope = Object.assign({}, globalEnv, env);
+        const helper = {
+          int: (v) => { const n = parseInt(v, 10); if (isNaN(n)) throw new Error(`ValueError: invalid literal for int(): '${v}'`); return n; },
+          float: (v) => { const n = parseFloat(v); if (isNaN(n)) throw new Error(`ValueError: could not convert to float: '${v}'`); return n; },
+          str: (v) => pyStr(v),
+          bool: (v) => Boolean(v),
+          len: (v) => v.length,
+          abs: (v) => Math.abs(v),
+          round: (v, d = 0) => Number(Number(v).toFixed(d)),
+          input: (p = '') => {
+            const val = stdinIdx < stdinLines.length ? stdinLines[stdinIdx++] : '';
+            out.push(pyStr(p) + val);
+            return String(val);
+          },
+          range: (...nums) => {
+            let start = 0, stop = 0, step = 1;
+            if (nums.length === 1) stop = nums[0];
+            else if (nums.length === 2) { start = nums[0]; stop = nums[1]; }
+            else { start = nums[0]; stop = nums[1]; step = nums[2]; }
+            const arr = [];
+            for (let k = start; step > 0 ? k < stop : k > stop; k += step) {
+              arr.push(k);
+              if (arr.length > 1000) break;
+            }
+            return arr;
+          }
+        };
+        Object.keys(functions).forEach(fnName => {
+          helper[fnName] = (...callArgs) => {
+            const fnDef = functions[fnName];
+            const localEnv = Object.assign({}, globalEnv);
+            fnDef.params.forEach((p, idx) => { localEnv[p] = callArgs[idx]; });
+            const ret = execBlock(fnDef.body, localEnv);
+            return ret && ret.__return ? ret.value : null;
+          };
+        });
+
+        // Replace Python keywords outside quotes
+        let jsExpr = '';
+        let inQ = null;
+        let i = 0;
+        while (i < expr.length) {
+          const ch = expr[i];
+          if (inQ) {
+            jsExpr += ch;
+            if (ch === inQ && expr[i - 1] !== '\\') inQ = null;
+            i++;
+          } else {
+            if (ch === '"' || ch === "'") {
+              inQ = ch; jsExpr += ch; i++;
+            } else if (expr.slice(i, i + 2) === '//') {
+              // integer division handled simply
+              jsExpr += '/'; i += 2;
+            } else {
+              jsExpr += ch; i++;
+            }
+          }
+        }
+        // Replace logical operators and booleans outside quotes
+        jsExpr = jsExpr.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null')
+          .replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bnot\b/g, '!');
+        // Handle floor division if original had //
+        const hasFloorDiv = /(^|[^:"'])\/\//.test(expr);
+        const allNames = Object.assign({}, helper, scope);
+        const keys = Object.keys(allNames);
+        const vals = keys.map(k => allNames[k]);
+        try {
+          const fn = new Function(...keys, `"use strict"; return (${jsExpr});`);
+          let result = fn(...vals);
+          if (hasFloorDiv && typeof result === 'number') result = Math.floor(result);
+          if (typeof result === 'number' && !isFinite(result)) {
+            throw new Error('ZeroDivisionError: division by zero');
+          }
+          return result;
+        } catch (err) {
+          if (String(err.message).includes('ZeroDivisionError')) throw err;
+          throw new Error(`Error evaluating "${expr}": ${err.message}`);
+        }
+      }
+
+      function getIndent(line) {
+        let count = 0;
+        for (const ch of line) {
+          if (ch === ' ') count++;
+          else if (ch === '\t') count += 4;
+          else break;
+        }
+        return count;
+      }
+
+      function stripComment(line) {
+        let q = null;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (q) { if (c === q && line[i - 1] !== '\\') q = null; }
+          else {
+            if (c === '"' || c === "'") q = c;
+            else if (c === '#') return line.slice(0, i);
+          }
+        }
+        return line;
+      }
+
+      function collectBlock(arr, startIdx, parentIndent) {
+        const block = [];
+        let i = startIdx;
+        while (i < arr.length) {
+          const raw = stripComment(arr[i]);
+          if (raw.trim() === '') { i++; continue; }
+          const ind = getIndent(raw);
+          if (ind <= parentIndent) break;
+          block.push(arr[i]);
+          i++;
+        }
+        return { block, nextIdx: i };
+      }
+
+      function execBlock(blockLines, env) {
+        let i = 0;
+        while (i < blockLines.length) {
+          steps++;
+          if (steps > MAX_STEPS) throw new Error('RuntimeError: Loop limit exceeded (possible infinite loop).');
+          const rawLine = stripComment(blockLines[i]);
+          const trimmed = rawLine.trim();
+          if (!trimmed) { i++; continue; }
+          const indent = getIndent(rawLine);
+
+          // def function
+          const defMatch = trimmed.match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\(([^)]*)\)\s*:$/);
+          if (defMatch) {
+            const { block, nextIdx } = collectBlock(blockLines, i + 1, indent);
+            const params = defMatch[2].split(',').map(s => s.trim()).filter(Boolean);
+            functions[defMatch[1]] = { params, body: block };
+            i = nextIdx;
+            continue;
+          }
+
+          // return
+          if (trimmed.startsWith('return')) {
+            const retExpr = trimmed.slice(6).trim();
+            return { __return: true, value: retExpr ? evalExpr(retExpr, env) : null };
+          }
+
+          // if / elif / else chain
+          if (trimmed.startsWith('if ') && trimmed.endsWith(':')) {
+            const branches = [];
+            let curIdx = i;
+            let first = true;
+            while (curIdx < blockLines.length) {
+              const curRaw = stripComment(blockLines[curIdx]);
+              const curTrim = curRaw.trim();
+              if (!curTrim) { curIdx++; continue; }
+              const curInd = getIndent(curRaw);
+              if (!first && curInd !== indent) break;
+              if (first && curTrim.startsWith('if ') && curTrim.endsWith(':')) {
+                const cond = curTrim.slice(3, -1).trim();
+                const { block, nextIdx } = collectBlock(blockLines, curIdx + 1, indent);
+                branches.push({ type: 'if', cond, block });
+                curIdx = nextIdx; first = false;
+              } else if (!first && curTrim.startsWith('elif ') && curTrim.endsWith(':')) {
+                const cond = curTrim.slice(5, -1).trim();
+                const { block, nextIdx } = collectBlock(blockLines, curIdx + 1, indent);
+                branches.push({ type: 'elif', cond, block });
+                curIdx = nextIdx;
+              } else if (!first && curTrim === 'else:') {
+                const { block, nextIdx } = collectBlock(blockLines, curIdx + 1, indent);
+                branches.push({ type: 'else', cond: 'True', block });
+                curIdx = nextIdx;
+                break;
+              } else {
+                break;
+              }
+            }
+            for (const b of branches) {
+              if (b.type === 'else' || Boolean(evalExpr(b.cond, env))) {
+                const res = execBlock(b.block, env);
+                if (res && res.__return) return res;
+                break;
+              }
+            }
+            i = curIdx;
+            continue;
+          }
+
+          // for loop
+          const forMatch = trimmed.match(/^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+(.+):$/);
+          if (forMatch) {
+            const iterVar = forMatch[1];
+            const iterable = evalExpr(forMatch[2], env);
+            const { block, nextIdx } = collectBlock(blockLines, i + 1, indent);
+            for (const item of iterable) {
+              env[iterVar] = item;
+              const res = execBlock(block, env);
+              if (res && res.__return) return res;
+            }
+            i = nextIdx;
+            continue;
+          }
+
+          // while loop
+          const whileMatch = trimmed.match(/^while\s+(.+):$/);
+          if (whileMatch) {
+            const condExpr = whileMatch[1];
+            const { block, nextIdx } = collectBlock(blockLines, i + 1, indent);
+            while (Boolean(evalExpr(condExpr, env))) {
+              steps++;
+              if (steps > MAX_STEPS) throw new Error('RuntimeError: While loop exceeded iteration limit.');
+              const res = execBlock(block, env);
+              if (res && res.__return) return res;
+            }
+            i = nextIdx;
+            continue;
+          }
+
+          // print(...)
+          const printMatch = trimmed.match(/^print\(([\s\S]*)\)$/);
+          if (printMatch) {
+            const argParts = splitArgs(printMatch[1]);
+            const rendered = argParts.map(a => pyStr(evalExpr(a, env))).join(' ');
+            out.push(rendered);
+            i++;
+            continue;
+          }
+
+          // Augmented assignment (+=, -=, *=, /=)
+          const augMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(\+=|-=|\*=|\/=)\s*(.+)$/);
+          if (augMatch) {
+            const vName = augMatch[1];
+            const op = augMatch[2];
+            const rhs = evalExpr(augMatch[3], env);
+            if (!(vName in env)) throw new Error(`NameError: name '${vName}' is not defined`);
+            if (op === '+=') env[vName] += rhs;
+            else if (op === '-=') env[vName] -= rhs;
+            else if (op === '*=') env[vName] *= rhs;
+            else if (op === '/=') {
+              if (rhs === 0) throw new Error('ZeroDivisionError: division by zero');
+              env[vName] /= rhs;
+            }
+            i++;
+            continue;
+          }
+
+          // Standard assignment: var = expr
+          const assignMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+          if (assignMatch && !trimmed.includes('==')) {
+            env[assignMatch[1]] = evalExpr(assignMatch[2], env);
+            i++;
+            continue;
+          }
+
+          // Bare expression (e.g. function call)
+          evalExpr(trimmed, env);
+          i++;
+        }
+        return null;
+      }
+
+      try {
+        execBlock(lines, globalEnv);
+        return { output: out.join('\n'), error: '', engine: 'Simulated Python Engine (Fallback)' };
+      } catch (err) {
+        return { output: out.join('\n'), error: err.message, engine: 'Simulated Python Engine (Fallback)' };
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPONENT 1: PDLC STAGES DATA & INTERACTION
+    // =========================================================================
+    const PDLC_STAGES = [
+      {
+        num: 1,
+        title: 'Problem Identification',
+        short: 'Identify',
+        color: 'indigo',
+        icon: 'target',
+        goal: 'Clearly define the problem the software must solve and who will use it.',
+        activities: [
+          'Meet with users or stakeholders to clarify the goal.',
+          'Define the scope and boundaries of the program.',
+          'Write a concise problem statement.'
+        ],
+        example: 'Problem Statement: "Build a Python program that converts a student\'s numeric exam score (0–100) into a letter grade (A–F)."'
+      },
+      {
+        num: 2,
+        title: 'Problem Analysis',
+        short: 'Analyze',
+        color: 'sky',
+        icon: 'search',
+        goal: 'Break the problem down into required Inputs, Processing rules, and expected Outputs.',
+        activities: [
+          'Identify all input values and their data types (e.g., float or int).',
+          'Specify exact formulas, rules, and edge cases.',
+          'Determine what the final output should look like.'
+        ],
+        example: 'Input: score (0–100) | Process: Compare score against 90/80/70/60 thresholds | Output: Letter grade A, B, C, D, or F.'
+      },
+      {
+        num: 3,
+        title: 'Algorithm Design',
+        short: 'Algorithm',
+        color: 'violet',
+        icon: 'list-ordered',
+        goal: 'Create a clear, finite, step-by-step logical procedure (pseudocode) to solve the problem.',
+        activities: [
+          'Write human-readable steps independent of any specific programming language.',
+          'Verify that every branch and loop eventually terminates.',
+          'Trace sample inputs through the algorithm by hand.'
+        ],
+        example: '1. Read score. 2. If score >= 90, grade = "A". 3. Else if score >= 80, grade = "B" ... 6. Display grade.'
+      },
+      {
+        num: 4,
+        title: 'Flowchart Development',
+        short: 'Flowchart',
+        color: 'amber',
+        icon: 'git-fork',
+        goal: 'Represent the algorithm visually using standardized symbols and directional arrows.',
+        activities: [
+          'Use Ovals for Start/End, Parallelograms for I/O, Rectangles for Processes, and Diamonds for Decisions.',
+          'Check that every decision diamond has both True and False paths.',
+          'Review the visual flow to spot logic gaps before coding.'
+        ],
+        example: 'A visual diagram showing Start → Input score → Decision diamonds for each grade cutoff → Print grade → End.'
+      },
+      {
+        num: 5,
+        title: 'Coding & Implementation',
+        short: 'Coding',
+        color: 'emerald',
+        icon: 'code-2',
+        goal: 'Translate the algorithm and flowchart into clean, syntactically valid source code.',
+        activities: [
+          'Choose a programming language (such as Python).',
+          'Use descriptive variable names, proper indentation, and clear comments.',
+          'Implement modular functions to keep code readable.'
+        ],
+        example: 'Writing the Python if/elif/else statements with input() and print() in an editor like VS Code or PyDev Studio.'
+      },
+      {
+        num: 6,
+        title: 'Testing & Debugging',
+        short: 'Testing',
+        color: 'rose',
+        icon: 'bug',
+        goal: 'Run the program with normal, boundary, and invalid test cases to find and fix errors.',
+        activities: [
+          'Fix syntax errors (typos, missing colons, bad indentation).',
+          'Fix runtime errors (division by zero, invalid type conversion).',
+          'Fix logic errors (wrong comparison operator like > instead of >=).'
+        ],
+        example: 'Testing boundary scores like 90, 89, 60, 59, 0, and 100 to verify every grade threshold works accurately.'
+      },
+      {
+        num: 7,
+        title: 'Documentation & Maintenance',
+        short: 'Maintain',
+        color: 'teal',
+        icon: 'book-open',
+        goal: 'Document how the program works and update it over time as user needs change.',
+        activities: [
+          'Write inline comments, user guides, and technical specifications.',
+          'Release bug fixes, security patches, and new features.',
+          'Loop back to Stage 1 whenever major new requirements arise.'
+        ],
+        example: 'Adding a README guide and later updating the grade calculator to support plus/minus grades (A-, B+).'
+      }
+    ];
+
+    let activePdlcIndex = 0;
+
+    function renderPdlc() {
+      const grid = document.getElementById('pdlc-grid');
+      const detail = document.getElementById('pdlc-detail');
+      grid.innerHTML = PDLC_STAGES.map((st, idx) => {
+        const isActive = idx === activePdlcIndex;
+        return `
+          <button type="button" data-pdlc-idx="${idx}" class="pdlc-node text-left rounded-xl p-3.5 border-2 transition ${isActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider ${isActive ? 'text-indigo-200' : 'text-indigo-600'}">Stage ${st.num}</span>
+              <i data-lucide="${st.icon}" class="w-4 h-4 ${isActive ? 'text-white' : 'text-slate-500'}"></i>
+            </div>
+            <div class="font-bold text-xs sm:text-sm leading-snug">${st.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const s = PDLC_STAGES[activePdlcIndex];
+      detail.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div class="space-y-3 flex-1">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Stage ${s.num} of 7</span>
+              <h4 class="text-lg font-extrabold text-slate-900">${s.title}</h4>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong>Objective:</strong> ${s.goal}</p>
+            <ul class="space-y-1.5 text-sm text-slate-600">
+              ${s.activities.map(a => `<li class="flex items-start gap-2"><span class="text-indigo-600 font-bold mt-0.5">•</span><span>${a}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="md:w-80 bg-white rounded-xl p-4 border border-slate-200 shrink-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1.5">Practical Example</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.example}</p>
+          </div>
+        </div>
+      `;
+
+      grid.querySelectorAll('[data-pdlc-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePdlcIndex = Number(btn.dataset.pdlcIdx);
+          renderPdlc();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 3. COMPONENT 2: INTERACTIVE IPO SIMULATOR (4 SCENARIOS)
+    // =========================================================================
+    const IPO_SCENARIOS = {
+      greeting: {
+        fields: [
+          { id: 'ipo_name', label: 'Your Name', type: 'text', value: 'Jordan' }
+        ],
+        compute(vals) {
+          const name = vals.ipo_name || 'Student';
+          return {
+            process: `Store "${name}" in variable 'name', then combine "Hello," with name.`,
+            output: `Enter your name: ${name}\nHello, ${name}`,
+            code: `name = input("Enter your name: ")\nprint("Hello,", name)`,
+            stdin: name
+          };
+        }
+      },
+      calculator: {
+        fields: [
+          { id: 'ipo_n1', label: 'First Number', type: 'number', value: '24' },
+          { id: 'ipo_n2', label: 'Second Number', type: 'number', value: '6' }
+        ],
+        compute(vals) {
+          const a = parseFloat(vals.ipo_n1) || 0;
+          const b = parseFloat(vals.ipo_n2) || 0;
+          const quot = b !== 0 ? (a / b).toFixed(2) : 'Undefined (division by zero)';
+          return {
+            process: `Add (${a}+${b}), Subtract (${a}-${b}), Multiply (${a}*${b}), Divide (${a}/${b}).`,
+            output: `Sum: ${a + b}\nDifference: ${a - b}\nProduct: ${a * b}\nQuotient: ${quot}`,
+            code: `a = float(input("First number: "))\nb = float(input("Second number: "))\nprint("Sum:", a + b)\nprint("Difference:", a - b)\nprint("Product:", a * b)\nif b != 0:\n    print("Quotient:", round(a / b, 2))`,
+            stdin: `${a}\n${b}`
+          };
+        }
+      },
+      grade: {
+        fields: [
+          { id: 'ipo_score', label: 'Exam Score (0–100)', type: 'number', value: '88' }
+        ],
+        compute(vals) {
+          const score = Math.max(0, Math.min(100, parseFloat(vals.ipo_score) || 0));
+          let letter = 'F', status = 'Needs Improvement';
+          if (score >= 90) { letter = 'A'; status = 'Excellent'; }
+          else if (score >= 80) { letter = 'B'; status = 'Good Work'; }
+          else if (score >= 70) { letter = 'C'; status = 'Satisfactory'; }
+          else if (score >= 60) { letter = 'D'; status = 'Passing'; }
+          return {
+            process: `Evaluate score (${score}) against cutoffs (90=A, 80=B, 70=C, 60=D, <60=F).`,
+            output: `Score: ${score}\nLetter Grade: ${letter} (${status})`,
+            code: `score = float(input("Enter score: "))\nif score >= 90:\n    grade = "A"\nelif score >= 80:\n    grade = "B"\nelif score >= 70:\n    grade = "C"\nelif score >= 60:\n    grade = "D"\nelse:\n    grade = "F"\nprint("Letter Grade:", grade)`,
+            stdin: String(score)
+          };
+        }
+      },
+      shopping: {
+        fields: [
+          { id: 'ipo_price', label: 'Item Price ($)', type: 'number', value: '19.50' },
+          { id: 'ipo_qty', label: 'Quantity', type: 'number', value: '3' },
+          { id: 'ipo_tax', label: 'Sales Tax (%)', type: 'number', value: '7' }
+        ],
+        compute(vals) {
+          const price = Math.max(0, parseFloat(vals.ipo_price) || 0);
+          const qty = Math.max(0, parseInt(vals.ipo_qty, 10) || 0);
+          const taxRate = Math.max(0, parseFloat(vals.ipo_tax) || 0);
+          const subtotal = price * qty;
+          const tax = subtotal * (taxRate / 100);
+          const total = subtotal + tax;
+          return {
+            process: `subtotal = ${price.toFixed(2)} × ${qty} = $${subtotal.toFixed(2)}\ntax = $${subtotal.toFixed(2)} × ${taxRate}% = $${tax.toFixed(2)}\ntotal = subtotal + tax`,
+            output: `Subtotal: $${subtotal.toFixed(2)}\nTax (${taxRate}%): $${tax.toFixed(2)}\nFinal Total: $${total.toFixed(2)}`,
+            code: `price = float(input("Item price: "))\nqty = int(input("Quantity: "))\ntax_rate = float(input("Tax %: "))\nsubtotal = price * qty\ntax = subtotal * (tax_rate / 100)\ntotal = subtotal + tax\nprint(f"Subtotal: ${'{subtotal:.2f}'}")\nprint(f"Total: ${'{total:.2f}'}")`,
+            stdin: `${price}\n${qty}\n${taxRate}`
+          };
+        }
+      }
+    };
+
+    let activeIpoKey = 'greeting';
+    let lastIpoComputed = null;
+
+    function renderIpoScenario(key) {
+      activeIpoKey = key;
+      document.querySelectorAll('.ipo-tab').forEach(btn => {
+        const active = btn.dataset.ipo === key;
+        btn.className = `ipo-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+      });
+
+      const scenario = IPO_SCENARIOS[key];
+      const container = document.getElementById('ipo-inputs');
+      container.innerHTML = scenario.fields.map(f => `
+        <div>
+          <label for="${f.id}" class="block text-xs font-semibold text-slate-700 mb-1">${f.label}</label>
+          <input id="${f.id}" type="${f.type}" value="${escapeHtml(f.value)}" step="any" class="ipo-field w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.ipo-field').forEach(inp => {
+        inp.addEventListener('input', updateIpoOutput);
+      });
+      updateIpoOutput();
+    }
+
+    function updateIpoOutput() {
+      const scenario = IPO_SCENARIOS[activeIpoKey];
+      const vals = {};
+      scenario.fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        vals[f.id] = el ? el.value : f.value;
+      });
+      const res = scenario.compute(vals);
+      lastIpoComputed = res;
+      document.getElementById('ipo-process-text').textContent = res.process;
+      document.getElementById('ipo-output-text').textContent = res.output;
+      document.getElementById('ipo-code-preview').textContent = res.code;
+    }
+
+    // =========================================================================
+    // 4. COMPONENT 3: INTERACTIVE PYTHON CODE EDITOR
+    // =========================================================================
+    const EDITOR_PRESETS = {
+      greeting: {
+        code: `name = input("Enter your name: ")\nprint("Hello,", name)`,
+        stdin: `Alex`
+      },
+      temp: {
+        code: `# Convert Celsius to Fahrenheit\ncelsius = float(input("Enter temperature in Celsius: "))\nfahrenheit = (celsius * 9 / 5) + 32\nprint(f"{celsius}°C is equal to {fahrenheit:.1f}°F")`,
+        stdin: `25`
+      },
+      sumloop: {
+        code: `# Sum of numbers from 1 to N using a for loop\nn = int(input("Enter a positive integer N: "))\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(f"The sum of numbers from 1 to {n} is {total}")`,
+        stdin: `10`
+      },
+      gradefunc: {
+        code: `# Function that returns a letter grade\ndef get_grade(score):\n    if score >= 90:\n        return "A"\n    elif score >= 80:\n        return "B"\n    elif score >= 70:\n        return "C"\n    elif score >= 60:\n        return "D"\n    else:\n        return "F"\n\nscore = float(input("Enter exam score (0-100): "))\nprint("Assigned Grade:", get_grade(score))`,
+        stdin: `92`
+      }
+    };
+
+    let currentPresetKey = 'greeting';
+
+    function loadEditorPreset(key) {
+      currentPresetKey = key;
+      const p = EDITOR_PRESETS[key];
+      document.getElementById('main-code-editor').value = p.code;
+      document.getElementById('main-stdin').value = p.stdin;
+      document.querySelectorAll('.editor-preset').forEach(btn => {
+        const active = btn.dataset.preset === key;
+        btn.className = `editor-preset px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+      });
+    }
+
+    function sendCodeToMainEditor(code, stdin) {
+      document.getElementById('main-code-editor').value = code;
+      document.getElementById('main-stdin').value = stdin || '';
+      document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. COMPONENT 4: PYTHON PROGRAMMING FUNDAMENTALS
+    // =========================================================================
+    const FUNDAMENTALS = [
+      {
+        id: 'variables',
+        label: '1. Variables & Data Types',
+        summary: 'Variables are named containers that store data in memory. Python automatically determines each variable\'s data type from its value.',
+        bullets: [
+          '<strong>Integer (int):</strong> Whole numbers without decimals (e.g., <code>age = 20</code>, <code>score = -5</code>).',
+          '<strong>Float (float):</strong> Numbers with decimal points (e.g., <code>gpa = 3.85</code>, <code>price = 19.99</code>).',
+          '<strong>String (str):</strong> Text enclosed in single or double quotes (e.g., <code>name = "Maya"</code>).',
+          '<strong>Boolean (bool):</strong> Logical truth values, either <code>True</code> or <code>False</code>.'
+        ],
+        code: `# Variables and Data Types\nstudent_name = "Maya"      # String (str)\nage = 20                   # Integer (int)\ngpa = 3.85                 # Float (float)\nis_enrolled = True         # Boolean (bool)\n\nprint("Name:", student_name, "| Type:", type(student_name))\nprint("Age:", age, "| Type:", type(age))\nprint("GPA:", gpa, "| Type:", type(gpa))\nprint("Enrolled:", is_enrolled, "| Type:", type(is_enrolled))`,
+        stdin: ''
+      },
+      {
+        id: 'operators',
+        label: '2. Operators',
+        summary: 'Operators perform mathematical calculations, compare values, and combine boolean conditions.',
+        bullets: [
+          '<strong>Arithmetic:</strong> <code>+</code> (add), <code>-</code> (subtract), <code>*</code> (multiply), <code>/</code> (divide), <code>//</code> (floor division), <code>%</code> (modulo remainder), <code>**</code> (exponent).',
+          '<strong>Comparison:</strong> <code>==</code> (equal), <code>!=</code> (not equal), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.',
+          '<strong>Logical:</strong> <code>and</code> (both true), <code>or</code> (at least one true), <code>not</code> (inverts truth value).'
+        ],
+        code: `# Arithmetic, Comparison, and Logical Operators\na = 15\nb = 4\nprint("Addition:", a + b)\nprint("Floor Division (15 // 4):", a // b)\nprint("Remainder (15 % 4):", a % b)\nprint("Power (2 ** 3):", 2 ** 3)\n\nprint("Is a > b?", a > b)\nprint("Both positive?", a > 0 and b > 0)\nprint("Either equals 10?", a == 10 or b == 10)`,
+        stdin: ''
+      },
+      {
+        id: 'conditionals',
+        label: '3. Conditional Statements',
+        summary: 'Conditional statements allow a program to make decisions and execute different blocks of code based on True/False conditions.',
+        bullets: [
+          '<code>if</code> checks the first condition; indented code runs only if it evaluates to <code>True</code>.',
+          '<code>elif</code> (else if) checks additional conditions in order if earlier ones were <code>False</code>.',
+          '<code>else</code> provides a fallback block when all preceding conditions are <code>False</code>.'
+        ],
+        code: `# Conditional Statements (if / elif / else)\ntemperature = 72\n\nif temperature >= 85:\n    print("It is hot outside—stay hydrated!")\nelif temperature >= 65:\n    print("Pleasant weather for a walk.")\nelse:\n    print("It is chilly—bring a jacket.")`,
+        stdin: ''
+      },
+      {
+        id: 'loops',
+        label: '4. Loops',
+        summary: 'Loops repeat a block of code multiple times without writing duplicate statements.',
+        bullets: [
+          '<strong>for loop:</strong> Repeats a known number of times or iterates over a sequence such as <code>range(1, 6)</code>.',
+          '<strong>while loop:</strong> Repeats as long as a condition remains <code>True</code>—always update the loop variable to avoid an infinite loop!'
+        ],
+        code: `# For loop example\nprint("Counting with for loop:")\nfor i in range(1, 6):\n    print("Step", i)\n\n# While loop example\nprint("Countdown with while loop:")\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint("Liftoff!")`,
+        stdin: ''
+      },
+      {
+        id: 'functions',
+        label: '5. Functions',
+        summary: 'Functions group reusable code under a name, accept inputs via parameters, and send back results with return.',
+        bullets: [
+          '<strong>Defining:</strong> Use the <code>def</code> keyword followed by the function name and parentheses.',
+          '<strong>Parameters:</strong> Variables inside parentheses that receive values when the function is called.',
+          '<strong>Return Value:</strong> Use <code>return</code> to send a computed result back to the caller.'
+        ],
+        code: `# Defining and calling a function\ndef calculate_area(width, height):\n    area = width * height\n    return area\n\nroom1 = calculate_area(10, 12)\nroom2 = calculate_area(8, 15)\nprint("Room 1 Area:", room1, "sq ft")\nprint("Room 2 Area:", room2, "sq ft")`,
+        stdin: ''
+      },
+      {
+        id: 'io',
+        label: '6. User Input & Output',
+        summary: 'Interactive programs gather user data with input() and present formatted results with print().',
+        bullets: [
+          '<code>input("Prompt")</code> pauses for user input and <strong>always returns a string (str)</strong>.',
+          'Convert numeric input using <code>int()</code> or <code>float()</code> before doing math.',
+          '<code>print()</code> outputs values separated by spaces, or use f-strings like <code>f"Hello, {name}!"</code> for clean formatting.'
+        ],
+        code: `# User Input and Output\ncourse = input("Enter your favorite subject: ")\nhours = int(input("Weekly study hours: "))\nprint(f"You study {course} for {hours} hours/week ({hours * 4} hrs/month).")`,
+        stdin: 'Computer Science\n6'
+      }
+    ];
+
+    let activeFundIdx = 0;
+
+    function renderFundamentals() {
+      const tabs = document.getElementById('fundamentals-tabs');
+      const panel = document.getElementById('fundamentals-panel');
+
+      tabs.innerHTML = FUNDAMENTALS.map((f, idx) => `
+        <button type="button" data-fund-idx="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${idx === activeFundIdx ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${f.label}</button>
+      `).join('');
+
+      const item = FUNDAMENTALS[activeFundIdx];
+      panel.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="text-xl font-extrabold text-slate-900">${item.label}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              ${item.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-b border-slate-800">
+                <span class="text-xs font-mono text-slate-400">Working Python Example</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="fund-run-btn" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition">
+                    <i data-lucide="play" class="w-3 h-3"></i> Run Here
+                  </button>
+                  <button type="button" id="fund-load-btn" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-semibold transition">
+                    Open in Editor
+                  </button>
+                </div>
+              </div>
+              <pre class="p-4 text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"><code>${escapeHtml(item.code)}</code></pre>
+            </div>
+            <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800">
+              <div class="text-[11px] font-mono text-emerald-400 mb-1">Output Preview:</div>
+              <pre id="fund-output" class="text-xs font-mono text-slate-200 whitespace-pre-wrap">Click "Run Here" to execute this example.</pre>
+            </div>
+          </div>
+        </div>
+      `;
+
+      tabs.querySelectorAll('[data-fund-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFundIdx = Number(btn.dataset.fundIdx);
+          renderFundamentals();
+        });
+      });
+
+      document.getElementById('fund-run-btn').addEventListener('click', async () => {
+        const outEl = document.getElementById('fund-output');
+        outEl.textContent = 'Running...';
+        const res = await runPythonCode(item.code, item.stdin);
+        outEl.textContent = res.error ? `${res.output}\n[Error] ${res.error}`.trim() : (res.output || '(No output)');
+      });
+
+      document.getElementById('fund-load-btn').addEventListener('click', () => {
+        sendCodeToMainEditor(item.code, item.stdin);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. COMPONENT 5: FIVE INTERACTIVE PROGRAMMING EXERCISES
+    // =========================================================================
+    const EXERCISES = [
+      {
+        id: 'ex1',
+        short: 'Ex 1: Greeting',
+        title: 'Exercise 1: Personalized Greeting',
+        desc: 'Ask the user to enter their name using input() and display a personalized greeting in the format: Hello, <name>!',
+        sampleIn: 'Taylor',
+        expectedOut: 'Enter your name: Taylor\nHello, Taylor!',
+        starter: `# Ask for the user's name and print a personalized greeting\nname = input("Enter your name: ")\n# Write your print statement below\nprint(f"Hello, {name}!")`,
+        solution: `name = input("Enter your name: ")\nprint(f"Hello, {name}!")`,
+        hint: 'Use input("Enter your name: ") to store the name in a variable, then print(f"Hello, {name}!") or print("Hello,", name).',
+        check(output, stdin) {
+          const name = (stdin.split('\n')[0] || '').trim();
+          return output.toLowerCase().includes('hello') && (name === '' || output.includes(name));
+        }
+      },
+      {
+        id: 'ex2',
+        short: 'Ex 2: Calculator',
+        title: 'Exercise 2: Simple Calculator',
+        desc: 'Ask the user to enter two numbers and display their sum, difference, product, and quotient (handling division by zero).',
+        sampleIn: '12\n4',
+        expectedOut: 'Sum: 16.0\nDifference: 8.0\nProduct: 48.0\nQuotient: 3.0',
+        starter: `# Read two numbers and print Sum, Difference, Product, and Quotient\na = float(input("Enter first number: "))\nb = float(input("Enter second number: "))\n\nprint("Sum:", a + b)\nprint("Difference:", a - b)\nprint("Product:", a * b)\nif b != 0:\n    print("Quotient:", a / b)\nelse:\n    print("Quotient: Cannot divide by zero")`,
+        solution: `a = float(input("Enter first number: "))\nb = float(input("Enter second number: "))\nprint("Sum:", a + b)\nprint("Difference:", a - b)\nprint("Product:", a * b)\nif b != 0:\n    print("Quotient:", a / b)\nelse:\n    print("Quotient: Cannot divide by zero")`,
+        hint: 'Convert both input() values with float() before calculating a + b, a - b, a * b, and a / b (check b != 0 first).',
+        check(output, stdin) {
+          const parts = stdin.split('\n').map(Number);
+          const a = parts[0] || 0, b = parts[1] || 0;
+          return output.includes(String(a + b)) && output.includes(String(a - b)) && output.includes(String(a * b));
+        }
+      },
+      {
+        id: 'ex3',
+        short: 'Ex 3: Grade Calc',
+        title: 'Exercise 3: Student Grade Calculator',
+        desc: 'Ask the user for a student score (0–100) and print the letter grade: A (90–100), B (80–89), C (70–79), D (60–69), F (below 60).',
+        sampleIn: '85',
+        expectedOut: 'Enter student score: 85\nLetter Grade: B',
+        starter: `# Student Grade Calculator\nscore = float(input("Enter student score: "))\n\nif score >= 90:\n    grade = "A"\nelif score >= 80:\n    grade = "B"\nelif score >= 70:\n    grade = "C"\nelif score >= 60:\n    grade = "D"\nelse:\n    grade = "F"\n\nprint("Letter Grade:", grade)`,
+        solution: `score = float(input("Enter student score: "))\nif score >= 90:\n    grade = "A"\nelif score >= 80:\n    grade = "B"\nelif score >= 70:\n    grade = "C"\nelif score >= 60:\n    grade = "D"\nelse:\n    grade = "F"\nprint("Letter Grade:", grade)`,
+        hint: 'Use an if / elif / else chain starting from the highest threshold (score >= 90) down to else for F.',
+        check(output, stdin) {
+          const s = parseFloat(stdin.split('\n')[0]);
+          let expected = 'F';
+          if (s >= 90) expected = 'A';
+          else if (s >= 80) expected = 'B';
+          else if (s >= 70) expected = 'C';
+          else if (s >= 60) expected = 'D';
+          return new RegExp(`\\b${expected}\\b`).test(output);
+        }
+      },
+      {
+        id: 'ex4',
+        short: 'Ex 4: Even/Odd',
+        title: 'Exercise 4: Even or Odd Number',
+        desc: 'Ask the user to enter an integer and determine whether it is Even or Odd using the modulo (%) operator.',
+        sampleIn: '17',
+        expectedOut: 'Enter an integer: 17\n17 is Odd',
+        starter: `# Even or Odd Number Checker\nnum = int(input("Enter an integer: "))\n\nif num % 2 == 0:\n    print(f"{num} is Even")\nelse:\n    print(f"{num} is Odd")`,
+        solution: `num = int(input("Enter an integer: "))\nif num % 2 == 0:\n    print(f"{num} is Even")\nelse:\n    print(f"{num} is Odd")`,
+        hint: 'An integer is even if num % 2 == 0; otherwise, it is odd.',
+        check(output, stdin) {
+          const n = parseInt(stdin.split('\n')[0], 10);
+          const expected = (n % 2 === 0) ? 'even' : 'odd';
+          return output.toLowerCase().includes(expected);
+        }
+      },
+      {
+        id: 'ex5',
+        short: 'Ex 5: Times Table',
+        title: 'Exercise 5: Multiplication Table (1 to 10)',
+        desc: 'Ask the user to enter a number and display its multiplication table from 1 to 10 using a for loop.',
+        sampleIn: '7',
+        expectedOut: '7 x 1 = 7\n7 x 2 = 14\n...\n7 x 10 = 70',
+        starter: `# Multiplication Table from 1 to 10\nn = int(input("Enter a number: "))\n\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")`,
+        solution: `n = int(input("Enter a number: "))\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")`,
+        hint: 'Use for i in range(1, 11): and print f"{n} x {i} = {n * i}". Remember range(1, 11) stops at 10.',
+        check(output, stdin) {
+          const n = parseInt(stdin.split('\n')[0], 10);
+          return output.includes(String(n * 1)) && output.includes(String(n * 5)) && output.includes(String(n * 10));
+        }
+      }
+    ];
+
+    let activeExIdx = 0;
+    const exUserCode = {};
+    const exCompleted = new Set(JSON.parse(safeGetStorage('pydev_ex_done', '[]')));
+
+    function renderExerciseTabs() {
+      const tabs = document.getElementById('exercise-tabs');
+      tabs.innerHTML = EXERCISES.map((ex, idx) => {
+        const active = idx === activeExIdx;
+        const done = exCompleted.has(ex.id);
+        return `
+          <button type="button" data-ex-idx="${idx}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+            <span class="truncate">${ex.short}</span>
+            ${done ? `<span class="ml-2 inline-flex items-center justify-center w-5 h-5 rounded-full ${active ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-100 text-emerald-700'}"><i data-lucide="check" class="w-3 h-3"></i></span>` : ''}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('ex-completed-count').textContent = exCompleted.size;
+
+      tabs.querySelectorAll('[data-ex-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Save current code before switching
+          exUserCode[EXERCISES[activeExIdx].id] = document.getElementById('ex-code-editor').value;
+          activeExIdx = Number(btn.dataset.exIdx);
+          loadActiveExercise();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function loadActiveExercise() {
+      const ex = EXERCISES[activeExIdx];
+      document.getElementById('ex-title').textContent = ex.title;
+      document.getElementById('ex-desc').textContent = ex.desc;
+      document.getElementById('ex-sample-in').textContent = ex.sampleIn;
+      document.getElementById('ex-expected-out').textContent = ex.expectedOut;
+      document.getElementById('ex-code-editor').value = exUserCode[ex.id] !== undefined ? exUserCode[ex.id] : ex.starter;
+      document.getElementById('ex-stdin').value = ex.sampleIn;
+      document.getElementById('ex-output').textContent = 'Click "Run & Test" to execute and verify your solution.';
+      const hintBox = document.getElementById('ex-hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = 'Hint: ' + ex.hint;
+      const fb = document.getElementById('ex-feedback');
+      fb.classList.add('hidden');
+      const badge = document.getElementById('ex-status-badge');
+      if (exCompleted.has(ex.id)) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        badge.textContent = 'Passed';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700';
+        badge.textContent = 'Not Checked';
+      }
+      renderExerciseTabs();
+    }
+
+    // =========================================================================
+    // 7. COMPONENT 6: INTERACTIVE FLOWCHART & ALGORITHM VISUALIZATION
+    // =========================================================================
+    let flowMode = 'evenodd';
+    let flowStepIdx = -1;
+    let flowSteps = [];
+    let flowTimer = null;
+
+    function buildEvenOddFlow(num) {
+      const isEven = (num % 2 === 0);
+      const codeLines = [
+        'num = int(input("Enter a number: "))',
+        'if num % 2 == 0:',
+        '    print("Even")',
+        'else:',
+        '    print("Odd")'
+      ];
+      const svg = `
+        <svg viewBox="0 0 420 430" class="w-full h-auto" aria-label="Even or Odd Flowchart">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+            </marker>
+          </defs>
+          <!-- Connectors -->
+          <line x1="210" y1="52" x2="210" y2="84" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="210" y1="136" x2="210" y2="168" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+          <!-- True branch (Left) -->
+          <polyline points="130,218 85,218 85,280" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="95" y="210" font-size="11" font-weight="700" fill="#059669">True</text>
+          <!-- False branch (Right) -->
+          <polyline points="290,218 335,218 335,280" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="300" y="210" font-size="11" font-weight="700" fill="#e11d48">False</text>
+          <!-- Merge to End -->
+          <polyline points="85,332 85,365 210,365 210,375" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+          <polyline points="335,332 335,365 210,365" fill="none" stroke="#64748b" stroke-width="2" />
+
+          <!-- 1. Start (Oval) -->
+          <rect id="fnode-start" x="145" y="10" width="130" height="42" rx="21" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="210" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Start</text>
+
+          <!-- 2. Input (Parallelogram) -->
+          <polygon id="fnode-input" points="125,88 315,88 295,136 105,136" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="210" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">Input number</text>
+
+          <!-- 3. Decision (Diamond) -->
+          <polygon id="fnode-decision" points="210,172 290,218 210,264 130,218" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="210" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">number % 2</text>
+          <text x="210" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">== 0 ?</text>
+
+          <!-- 4a. Display Even (Parallelogram) -->
+          <polygon id="fnode-even" points="30,284 155,284 140,332 15,332" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="85" y="313" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Display "Even"</text>
+
+          <!-- 4b. Display Odd (Parallelogram) -->
+          <polygon id="fnode-odd" points="280,284 405,284 390,332 265,332" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+          <text x="335" y="313" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Display "Odd"</text>
+
+          <!-- 5. End (Oval) -->
+          <rect id="fnode-end" x="145" y="378" width="130" height="42" rx="21" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="210" y="404" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">End</text>
+        </svg>
+      `;
+
+      const steps = [
+        { node: 'fnode-start', line: -1, msg: 'Step 1 (Start): Program execution begins.', vars: 'num = (not entered yet)' },
+        { node: 'fnode-input', line: 0, msg: `Step 2 (Input): User enters ${num}. Stored as integer in variable num.`, vars: `num = ${num}` },
+        { node: 'fnode-decision', line: 1, msg: `Step 3 (Decision): Check ${num} % 2 == 0 → Remainder is ${Math.abs(num % 2)}, so condition is ${isEven ? 'True' : 'False'}.`, vars: `num = ${num} | num % 2 = ${Math.abs(num % 2)}` },
+        isEven
+          ? { node: 'fnode-even', line: 2, msg: 'Step 4 (Output - True Branch): Display "Even" on screen.', vars: `num = ${num} | Output: "Even"` }
+          : { node: 'fnode-odd', line: 4, msg: 'Step 4 (Output - False Branch): Display "Odd" on screen.', vars: `num = ${num} | Output: "Odd"` },
+        { node: 'fnode-end', line: -1, msg: 'Step 5 (End): Program finishes execution cleanly.', vars: `Final Output: "${isEven ? 'Even' : 'Odd'}"` }
+      ];
+      return { svg, codeLines, steps };
+    }
+
+    function buildGradeFlow(score) {
+      let grade = 'F', branchNode = 'fnode-f', codeLine = 8;
+      if (score >= 90) { grade = 'A'; branchNode = 'fnode-a'; codeLine = 2; }
+      else if (score >= 80) { grade = 'B'; branchNode = 'fnode-b'; codeLine = 4; }
+      else if (score >= 70) { grade = 'C'; branchNode = 'fnode-c'; codeLine = 6; }
+
+      const codeLines = [
+        'score = float(input("Enter score: "))',
+        'if score >= 90:',
+        '    print("Grade: A")',
+        'elif score >= 80:',
+        '    print("Grade: B")',
+        'elif score >= 70:',
+        '    print("Grade: C")',
+        'else:',
+        '    print("Grade: D/F")'
+      ];
+      const svg = `
+        <svg viewBox="0 0 420 450" class="w-full h-auto" aria-label="Student Grade Flowchart">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+            </marker>
+          </defs>
+          <line x1="140" y1="48" x2="140" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)" />
+          <line x1="140" y1="116" x2="140" y2="140" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)" />
+          <!-- >=90 True / False -->
+          <line x1="210" y1="176" x2="270" y2="176" stroke="#059669" stroke-width="2" marker-end="url(#arrow2)" />
+          <text x="232" y="169" font-size="10" font-weight="700" fill="#059669">Yes</text>
+          <line x1="140" y1="212" x2="140" y2="234" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow2)" />
+          <!-- >=80 True / False -->
+          <line x1="210" y1="270" x2="270" y2="270" stroke="#059669" stroke-width="2" marker-end="url(#arrow2)" />
+          <text x="232" y="263" font-size="10" font-weight="700" fill="#059669">Yes</text>
+          <line x1="140" y1="306" x2="140" y2="328" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow2)" />
+          <!-- >=70 True / False -->
+          <line x1="210" y1="364" x2="270" y2="364" stroke="#059669" stroke-width="2" marker-end="url(#arrow2)" />
+          <text x="232" y="357" font-size="10" font-weight="700" fill="#059669">Yes</text>
+          <line x1="140" y1="400" x2="140" y2="412" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow2)" />
+
+          <rect id="fnode-gstart" x="85" y="10" width="110" height="38" rx="19" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="140" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Start</text>
+
+          <polygon id="fnode-ginput" points="70,75 225,75 210,116 55,116" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="140" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Input score</text>
+
+          <polygon id="fnode-d90" points="140,142 210,176 140,210 70,176" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="140" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">score &gt;= 90?</text>
+
+          <polygon id="fnode-a" points="282,156 398,156 386,196 270,196" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="334" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Print "A"</text>
+
+          <polygon id="fnode-d80" points="140,236 210,270 140,304 70,270" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="140" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">score &gt;= 80?</text>
+
+          <polygon id="fnode-b" points="282,250 398,250 386,290 270,290" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="334" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Print "B"</text>
+
+          <polygon id="fnode-d70" points="140,330 210,364 140,398 70,364" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="140" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">score &gt;= 70?</text>
+
+          <polygon id="fnode-c" points="282,344 398,344 386,384 270,384" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+          <text x="334" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Print "C"</text>
+
+          <polygon id="fnode-f" points="70,414 225,414 210,446 55,446" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+          <text x="140" y="434" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Print "D/F" (End)</text>
+        </svg>
+      `;
+
+      const steps = [
+        { node: 'fnode-gstart', line: -1, msg: 'Step 1 (Start): Begin Grade Calculator.', vars: 'score = (not entered)' },
+        { node: 'fnode-ginput', line: 0, msg: `Step 2 (Input): User enters score = ${score}.`, vars: `score = ${score}` },
+        { node: 'fnode-d90', line: 1, msg: `Check score >= 90 (${score >= 90 ? 'True' : 'False'}).`, vars: `score = ${score}` }
+      ];
+      if (score >= 90) {
+        steps.push({ node: 'fnode-a', line: 2, msg: 'Condition True! Display "Grade: A" and end.', vars: `score = ${score} | Grade = "A"` });
+      } else {
+        steps.push({ node: 'fnode-d80', line: 3, msg: `Check score >= 80 (${score >= 80 ? 'True' : 'False'}).`, vars: `score = ${score}` });
+        if (score >= 80) {
+          steps.push({ node: 'fnode-b', line: 4, msg: 'Condition True! Display "Grade: B" and end.', vars: `score = ${score} | Grade = "B"` });
+        } else {
+          steps.push({ node: 'fnode-d70', line: 5, msg: `Check score >= 70 (${score >= 70 ? 'True' : 'False'}).`, vars: `score = ${score}` });
+          if (score >= 70) {
+            steps.push({ node: 'fnode-c', line: 6, msg: 'Condition True! Display "Grade: C" and end.', vars: `score = ${score} | Grade = "C"` });
+          } else {
+            steps.push({ node: 'fnode-f', line: 8, msg: 'All above False. Display "Grade: D/F" and end.', vars: `score = ${score} | Grade = "D/F"` });
+          }
+        }
+      }
+      return { svg, codeLines, steps };
+    }
+
+    function stopFlowAuto() {
+      if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+    }
+
+    function initFlowchart() {
+      stopFlowAuto();
+      flowStepIdx = -1;
+      const val = parseFloat(document.getElementById('flow-test-input').value);
+      const safeNum = isNaN(val) ? (flowMode === 'evenodd' ? 14 : 85) : val;
+      const built = flowMode === 'evenodd' ? buildEvenOddFlow(Math.trunc(safeNum)) : buildGradeFlow(safeNum);
+      flowSteps = built.steps;
+
+      document.getElementById('flowchart-svg-container').innerHTML = built.svg;
+      document.getElementById('flowchart-code-lines').innerHTML = built.codeLines.map((ln, idx) =>
+        `<div id="fcode-line-${idx}" class="px-2.5 py-1 rounded transition whitespace-pre"><span class="text-slate-500 mr-3 select-none">${idx + 1}</span>${escapeHtml(ln)}</div>`
+      ).join('');
+      document.getElementById('flowchart-trace-msg').innerHTML = 'Click <strong>Next Step</strong> or <strong>Auto Trace</strong> to step through execution.';
+      document.getElementById('flowchart-var-box').textContent = 'Variables: (ready)';
+    }
+
+    function advanceFlowStep() {
+      if (flowStepIdx >= flowSteps.length - 1) {
+        stopFlowAuto();
+        return;
+      }
+      flowStepIdx++;
+      const st = flowSteps[flowStepIdx];
+      document.querySelectorAll('.flow-node-active').forEach(el => el.classList.remove('flow-node-active'));
+      document.querySelectorAll('.code-line-active').forEach(el => el.classList.remove('code-line-active'));
+
+      const nodeEl = document.getElementById(st.node);
+      if (nodeEl) nodeEl.classList.add('flow-node-active');
+      if (st.line >= 0) {
+        const lnEl = document.getElementById(`fcode-line-${st.line}`);
+        if (lnEl) lnEl.classList.add('code-line-active');
+      }
+      document.getElementById('flowchart-trace-msg').textContent = st.msg;
+      document.getElementById('flowchart-var-box').textContent = st.vars;
+    }
+
+    // =========================================================================
+    // 8. COMPONENT 7: EDUCATIONAL VIDEO CENTER (DIRECT IN-PAGE HTML5 VIDEO)
+    // =========================================================================
+    const ARCHIVE_BASE = 'https://archive.org/download/academictorrents_52da574b6412862e199abeaea63e51bf8cea2140/';
+    const ARCHIVE_DETAILS = 'https://archive.org/details/academictorrents_52da574b6412862e199abeaea63e51bf8cea2140';
+
+    const VIDEOS = [
+      {
+        id: 'algorithms-summary',
+        mp4: ARCHIVE_BASE + '12-Algorithms%20Summary-j_pXizwRKVw.mp4',
+        ogv: ARCHIVE_BASE + '12-Algorithms%20Summary-j_pXizwRKVw.ogv',
+        topic: 'pdlc',
+        topicLabel: 'Program Development',
+        title: 'Algorithms Summary — Step-by-Step Problem Solving',
+        creator: 'Harvard CS50x (Internet Archive)',
+        description: 'Explains how programmers design clear, finite algorithms to solve computational problems efficiently before writing code.',
+        learned: [
+          'An algorithm is a precise, step-by-step set of instructions designed during the planning phase before implementation.',
+          'Breaking a problem into logical steps makes it far easier to translate into a flowchart and working code.',
+          'Choosing the right algorithm directly improves program speed, clarity, and reliability.'
+        ]
+      },
+      {
+        id: 'python-intro',
+        mp4: ARCHIVE_BASE + '29-CS50%202017%20-%20Lecture%208%20-%20Python-n_8zxTH7SvA.mp4',
+        ogv: '',
+        topic: 'pdlc',
+        topicLabel: 'Program Development',
+        title: 'Introduction to Python Programming (CS50 Lecture)',
+        creator: 'Harvard CS50x — Prof. David J. Malan',
+        description: 'A beginner-friendly walkthrough of Python syntax, readability, input/output, and how Python simplifies program development.',
+        learned: [
+          'Python uses clean, readable syntax and indentation instead of curly braces, speeding up coding and debugging.',
+          'Core building blocks—variables, conditionals, loops, and functions—carry across all modern programming languages.',
+          'Interactive input() and print() statements let developers quickly test Input–Process–Output workflows.'
+        ]
+      },
+      {
+        id: 'data-types',
+        mp4: ARCHIVE_BASE + '04-Data%20Types-luDPUSmTcPc.mp4',
+        ogv: ARCHIVE_BASE + '04-Data%20Types-luDPUSmTcPc.ogv',
+        topic: 'basics',
+        topicLabel: 'Variables & I/O',
+        title: 'Data Types Explained: Integers, Floats, Strings & Booleans',
+        creator: 'Harvard CS50x (Internet Archive)',
+        description: 'Covers how computers represent numbers, text, and logical values in memory and why picking the right data type matters.',
+        learned: [
+          'Different data types (int, float, str, bool) determine how values are stored and which operations are valid on them.',
+          'Mixing incompatible types—such as adding text to a number—causes errors unless you convert types explicitly.',
+          'Understanding data types is essential for validating user input and formatting clean program output.'
+        ]
+      },
+      {
+        id: 'variables-scope',
+        mp4: ARCHIVE_BASE + '08-Variables%20and%20Scope-GiFbdVGjF9I.mp4',
+        ogv: ARCHIVE_BASE + '08-Variables%20and%20Scope-GiFbdVGjF9I.ogv',
+        topic: 'basics',
+        topicLabel: 'Variables & I/O',
+        title: 'Variables and Scope in Programming',
+        creator: 'Harvard CS50x (Internet Archive)',
+        description: 'Demonstrates how variables store data, how values are updated during processing, and how local vs. global scope works in functions.',
+        learned: [
+          'Variables act as named memory containers that hold input values and intermediate results during processing.',
+          'Local variables defined inside a function exist only while that function runs, keeping code modular and bug-free.',
+          'Passing data through function parameters and return values is safer than relying on global variables.'
+        ]
+      },
+      {
+        id: 'conditionals',
+        mp4: ARCHIVE_BASE + '04-Conditional%20Statements-1wsaV5nVC7g.mp4',
+        ogv: ARCHIVE_BASE + '04-Conditional%20Statements-1wsaV5nVC7g.ogv',
+        topic: 'control',
+        topicLabel: 'Conditionals & Loops',
+        title: 'Conditional Statements (if, elif, else)',
+        creator: 'Harvard CS50x (Internet Archive)',
+        description: 'Shows how programs evaluate Boolean expressions to branch between different paths of execution.',
+        learned: [
+          'Conditional statements let a program make decisions dynamically based on user input or calculated values.',
+          'In an if/elif/else chain, branches are checked in order and only the first True branch executes.',
+          'Boolean comparison and logical operators (==, !=, >=, and, or) form the conditions inside decision diamonds.'
+        ]
+      },
+      {
+        id: 'loops',
+        mp4: ARCHIVE_BASE + '04-Loops-QOvo-xFL9II.mp4',
+        ogv: ARCHIVE_BASE + '04-Loops-QOvo-xFL9II.ogv',
+        topic: 'control',
+        topicLabel: 'Conditionals & Loops',
+        title: 'Loops and Iteration (for & while Loops)',
+        creator: 'Harvard CS50x (Internet Archive)',
+        description: 'Explains how to automate repetitive tasks using for loops and while loops without duplicating code.',
+        learned: [
+          'For loops excel when you know the exact number of repetitions in advance (like a 1-to-10 multiplication table).',
+          'While loops continue running as long as a condition remains True, so updating the loop variable prevents infinite loops.',
+          'Combining loops with conditionals enables powerful, concise algorithms for real-world problems.'
+        ]
+      }
+    ];
+
+    let activeVideoTopic = 'all';
+
+    function renderVideos() {
+      const grid = document.getElementById('video-grid');
+      const filtered = activeVideoTopic === 'all' ? VIDEOS : VIDEOS.filter(v => v.topic === activeVideoTopic);
+      grid.innerHTML = filtered.map(v => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 pb-0">
+            <div class="video-wrapper">
+              <video controls playsinline preload="metadata" aria-label="${escapeHtml(v.title)}">
+                <source src="${v.mp4}" type="video/mp4" />
+                ${v.ogv ? `<source src="${v.ogv}" type="video/ogg" />` : ''}
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">${v.topicLabel}</span>
+                <span class="text-xs text-slate-500 font-medium">${v.creator}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(v.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(v.description)}</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+                <i data-lucide="book-check" class="w-3.5 h-3.5"></i> What I Learned
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                ${v.learned.map(pt => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${escapeHtml(pt)}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Source: <strong>${v.creator}</strong></span>
+              <a href="${ARCHIVE_DETAILS}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-800">
+                Course Archive <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. COMPONENT 8: INTERACTIVE 10-QUESTION PYTHON QUIZ
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        topic: 'Program Development Stages',
+        q: 'Which stage of the Program Development Life Cycle focuses on finding and fixing syntax, runtime, and logic errors?',
+        choices: ['Problem Identification', 'Flowchart Development', 'Testing and Debugging', 'Problem Analysis'],
+        answer: 2,
+        explanation: 'Testing and Debugging involves running the program with test cases to detect and correct syntax, runtime, and logic errors.'
+      },
+      {
+        topic: 'Input, Process, and Output',
+        q: 'In the IPO model, what does the "Process" stage represent?',
+        choices: [
+          'Displaying the final greeting on the monitor',
+          'Performing calculations, comparisons, or transformations on data',
+          'Typing your name on the keyboard',
+          'Saving documentation to a PDF file'
+        ],
+        answer: 1,
+        explanation: 'Processing refers to the operations a program performs on input data (such as math, string formatting, or decision checks) to produce output.'
+      },
+      {
+        topic: 'Python Variables',
+        q: 'Which of the following is a valid Python variable name?',
+        choices: ['2nd_score', 'student-name', 'student_score', 'class'],
+        answer: 2,
+        explanation: 'Python variable names can contain letters, digits, and underscores, cannot start with a digit, cannot contain hyphens, and cannot be reserved keywords like class.'
+      },
+      {
+        topic: 'Data Types',
+        q: 'What data type is the value 3.14 in Python?',
+        choices: ['int', 'float', 'str', 'bool'],
+        answer: 1,
+        explanation: 'Numbers with a decimal point are stored as floating-point numbers (float) in Python.'
+      },
+      {
+        topic: 'Arithmetic Operators',
+        q: 'What is the result of the expression 17 % 5 in Python?',
+        choices: ['3', '3.4', '2', '12'],
+        answer: 2,
+        explanation: 'The modulo operator (%) returns the remainder of division. 17 divided by 5 is 3 with a remainder of 2.'
+      },
+      {
+        topic: 'Conditional Statements',
+        q: 'Which keyword is used in Python to test an additional condition if the previous if condition was False?',
+        choices: ['elseif', 'elif', 'otherwise', 'switch'],
+        answer: 1,
+        explanation: 'Python uses elif (short for "else if") to check subsequent conditions in a conditional chain.'
+      },
+      {
+        topic: 'Loops',
+        q: 'How many times will the loop "for i in range(1, 6):" execute?',
+        choices: ['4 times', '5 times', '6 times', 'Infinite times'],
+        answer: 1,
+        explanation: 'range(1, 6) generates 1, 2, 3, 4, 5 (the stop value 6 is excluded), so the loop runs 5 times.'
+      },
+      {
+        topic: 'Functions',
+        q: 'Which statement sends a calculated value back from a Python function to the code that called it?',
+        choices: ['output', 'send', 'return', 'break'],
+        answer: 2,
+        explanation: 'The return statement exits a function and passes the resulting value back to the caller.'
+      },
+      {
+        topic: 'Python input() and print()',
+        q: 'What data type does Python\'s built-in input() function always return?',
+        choices: ['int', 'float', 'str (string)', 'Automatically matches what the user typed'],
+        answer: 2,
+        explanation: 'input() always returns a string (str). To do arithmetic on user input, you must convert it with int() or float().'
+      },
+      {
+        topic: 'Algorithms and Flowcharts',
+        q: 'In a standard flowchart, which shape is used to represent a decision (True/False condition)?',
+        choices: ['Oval', 'Rectangle', 'Parallelogram', 'Diamond'],
+        answer: 3,
+        explanation: 'A Diamond represents a decision point where program flow branches based on a True or False condition.'
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const answered = chosen !== undefined;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Question ${qIdx + 1} · ${item.topic}</span>
+                <h3 class="text-base font-bold text-slate-900 mt-1">${escapeHtml(item.q)}</h3>
+              </div>
+              ${answered ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 ${chosen === item.answer ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${chosen === item.answer ? 'Correct' : 'Incorrect'}</span>` : ''}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              ${item.choices.map((ch, cIdx) => {
+                let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/50';
+                if (answered) {
+                  if (cIdx === item.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                  else if (cIdx === chosen) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+                const letter = ['A', 'B', 'C', 'D'][cIdx];
+                return `
+                  <button type="button" data-q="${qIdx}" data-c="${cIdx}" ${answered ? 'disabled' : ''} class="quiz-choice text-left px-4 py-3 rounded-xl border-2 text-sm transition flex items-start gap-2.5 ${cls}">
+                    <span class="font-bold shrink-0">${letter}.</span>
+                    <span>${escapeHtml(ch)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="rounded-xl p-3.5 text-xs sm:text-sm ${chosen === item.answer ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-950'}">
+                <strong>Explanation:</strong> ${escapeHtml(item.explanation)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quiz-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const cIdx = Number(btn.dataset.c);
+          if (quizAnswers[qIdx] !== undefined) return;
+          quizAnswers[qIdx] = cIdx;
+          updateQuizStats();
+          renderQuiz();
+        });
+      });
+    }
+
+    function updateQuizStats() {
+      const answeredCount = Object.keys(quizAnswers).length;
+      let score = 0;
+      Object.entries(quizAnswers).forEach(([qIdx, cIdx]) => {
+        if (QUIZ_QUESTIONS[qIdx].answer === cIdx) score++;
+      });
+      document.getElementById('quiz-live-score').textContent = score;
+      document.getElementById('quiz-progress-bar').style.width = `${(answeredCount / QUIZ_QUESTIONS.length) * 100}%`;
+
+      const summary = document.getElementById('quiz-summary');
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        summary.classList.remove('hidden');
+        const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+        document.getElementById('quiz-summary-title').textContent = `You scored ${score} / ${QUIZ_QUESTIONS.length} (${pct}%)`;
+        let msg = 'Great effort! Review the explanations below and try again to aim for 100%.';
+        if (pct === 100) msg = 'Perfect score! You have mastered all Chapter 11 program development and Python basics.';
+        else if (pct >= 80) msg = 'Strong work! You have a solid command of Python fundamentals and PDLC concepts.';
+        document.getElementById('quiz-summary-msg').textContent = msg;
+      } else {
+        summary.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 10. COMPONENT 9: AI PROGRAMMING CHATBOT (BUILT-IN ENGINE + OPTIONAL API)
+    // =========================================================================
+    const chatHistory = [];
+
+    function analyzeUserPythonSnippet(text) {
+      // Detect if user pasted code with Python constructs
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const hasCode = /(def |for |while |if |print\(|input\(|=\s*)/.test(text);
+      if (!hasCode || lines.length < 1) return null;
+
+      const issues = [];
+      const walkthrough = [];
+
+      lines.forEach((ln, idx) => {
+        const n = idx + 1;
+        if (/^(if|elif|else|for|while|def)\b/.test(ln) && !ln.endsWith(':')) {
+          issues.push(`Line ${n}: Missing a colon <code>:</code> at the end of <code>${escapeHtml(ln)}</code>.`);
+        }
+        if (/^if\s+.*[^=!<>]=[^=]/.test(ln)) {
+          issues.push(`Line ${n}: Looks like assignment <code>=</code> inside an <code>if</code> statement. Use <code>==</code> to compare values.`);
+        }
+        if (/input\(/.test(ln)) {
+          walkthrough.push(`Line ${n} (Input): Prompts the user and stores text (a string) into a variable.`);
+        } else if (/^print\(/.test(ln)) {
+          walkthrough.push(`Line ${n} (Output): Displays the evaluated expression to the console.`);
+        } else if (/^if\b|^elif\b|^else/.test(ln)) {
+          walkthrough.push(`Line ${n} (Decision): Branches program execution based on a True/False test.`);
+        } else if (/^for\b|^while\b/.test(ln)) {
+          walkthrough.push(`Line ${n} (Loop): Repeats the indented block underneath.`);
+        } else if (/^def\b/.test(ln)) {
+          walkthrough.push(`Line ${n} (Function): Defines a reusable function block.`);
+        } else if (/=/.test(ln)) {
+          walkthrough.push(`Line ${n} (Assignment): Calculates the right-hand side and stores it in a variable.`);
+        }
+      });
+
+      if (issues.length === 0 && walkthrough.length === 0) return null;
+      let reply = '<strong>Step-by-Step Code Analysis:</strong><ul class="list-disc pl-5 mt-1.5 space-y-1">';
+      walkthrough.forEach(w => { reply += `<li>${w}</li>`; });
+      reply += '</ul>';
+      if (issues.length > 0) {
+        reply += '<div class="mt-2 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900"><strong>Potential Errors Spotted:</strong><ul class="list-disc pl-5 mt-1 space-y-1">' +
+          issues.map(i => `<li>${i}</li>`).join('') + '</ul></div>';
+      }
+      return reply;
+    }
+
+    function generateTutorResponse(userMsg) {
+      const q = userMsg.toLowerCase();
+
+      // 1. Specific common error debugging
+      if (q.includes('typeerror') || (q.includes('input') && (q.includes('number') || q.includes('add') || q.includes('math') || q.includes('string')))) {
+        return `<strong>Why <code>TypeError</code> happens with <code>input()</code>:</strong><br>
+        In Python, <code>input()</code> <em>always</em> returns a <strong>string (str)</strong>, even if the user types digits like <code>"5"</code>. Trying to add a string and an integer (like <code>"5" + 3</code>) raises a <code>TypeError</code>.<br><br>
+        <strong>How to fix it:</strong> Wrap <code>input()</code> with <code>int()</code> or <code>float()</code>:
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">age = int(input("Enter your age: "))\nprint("Next year you will be:", age + 1)</pre>`;
+      }
+
+      if (q.includes('syntaxerror') || q.includes('indentation') || q.includes('nameerror') || q.includes('zerodivision') || q.includes('valueerror') || q.includes('error') || q.includes('debug')) {
+        return `<strong>Common Python Errors &amp; How to Fix Them:</strong>
+        <ul class="list-disc pl-5 mt-1.5 space-y-1.5">
+          <li><strong>SyntaxError:</strong> Usually a missing colon <code>:</code> after <code>if</code>/<code>for</code>/<code>def</code>, or an unclosed quote/parenthesis.</li>
+          <li><strong>IndentationError:</strong> Python relies on consistent 4-space indentation inside loops, conditionals, and functions.</li>
+          <li><strong>NameError:</strong> Using a variable or function before defining it (or a typo in its spelling—Python is case-sensitive!).</li>
+          <li><strong>TypeError:</strong> Mixing incompatible types (e.g., adding a string from <code>input()</code> to a number). Convert with <code>int()</code> or <code>float()</code>.</li>
+          <li><strong>ZeroDivisionError:</strong> Dividing by <code>0</code>. Always guard division with <code>if b != 0:</code>.</li>
+        </ul>
+        <p class="mt-2 text-xs text-slate-500">Tip: Paste your exact line of Python code here and I'll check it line by line!</p>`;
+      }
+
+      // 2. Exercise walkthroughs
+      if (q.includes('even') || q.includes('odd') || q.includes('modulo') || q.includes('%')) {
+        return `<strong>Even or Odd Exercise — Step-by-Step Walkthrough:</strong>
+        <ol class="list-decimal pl-5 mt-1.5 space-y-1">
+          <li><strong>Input:</strong> Read an integer using <code>num = int(input("Enter an integer: "))</code>.</li>
+          <li><strong>Process (Decision):</strong> Use the modulo operator <code>%</code> to find the remainder when dividing by 2. If <code>num % 2 == 0</code>, it divides evenly!</li>
+          <li><strong>Output:</strong> Print <code>"Even"</code> in the <code>if</code> block, and <code>"Odd"</code> in the <code>else</code> block.</li>
+        </ol>
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">num = int(input("Enter an integer: "))\nif num % 2 == 0:\n    print(num, "is Even")\nelse:\n    print(num, "is Odd")</pre>`;
+      }
+
+      if (q.includes('multiplication') || q.includes('table') || q.includes('exercise 5')) {
+        return `<strong>Multiplication Table Exercise (1 to 10):</strong><br>
+        Use <code>int(input())</code> for the base number and a <code>for</code> loop with <code>range(1, 11)</code> (since <code>range</code> stops before 11):
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">n = int(input("Enter a number: "))\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")</pre>`;
+      }
+
+      if (q.includes('grade') || q.includes('exercise 3')) {
+        return `<strong>Student Grade Calculator Walkthrough:</strong><br>
+        Always test from the <em>highest</em> score downward using <code>if / elif / else</code> so the first matching threshold wins:
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">score = float(input("Enter score: "))\nif score >= 90: grade = "A"\nelif score >= 80: grade = "B"\nelif score >= 70: grade = "C"\nelif score >= 60: grade = "D"\nelse: grade = "F"\nprint("Grade:", grade)</pre>`;
+      }
+
+      // 3. Core Concepts
+      if (q.includes('variable') || q.includes('data type') || q.includes('int') || q.includes('float') || q.includes('bool') || q.includes('string')) {
+        return `<strong>Variables &amp; Data Types in Python:</strong><br>
+        A <strong>variable</strong> stores a value under a name using <code>=</code>. Python's four core data types are:
+        <ul class="list-disc pl-5 mt-1.5 space-y-1">
+          <li><code>int</code> — whole numbers (<code>count = 10</code>)</li>
+          <li><code>float</code> — decimal numbers (<code>price = 4.99</code>)</li>
+          <li><code>str</code> — text in quotes (<code>name = "Alex"</code>)</li>
+          <li><code>bool</code> — logical <code>True</code> or <code>False</code></li>
+        </ul>
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">name = "Alex"      # str\nage = 21           # int\ngpa = 3.9          # float\npassed = True      # bool</pre>`;
+      }
+
+      if (q.includes('ipo') || (q.includes('input') && q.includes('output')) || q.includes('process')) {
+        return `<strong>Input, Process, and Output (IPO) Model:</strong><br>
+        Every program transforms data through three stages:
+        <ol class="list-decimal pl-5 mt-1.5 space-y-1">
+          <li><strong>Input:</strong> Gather data from the user (e.g., <code>name = input("Enter your name: ")</code>).</li>
+          <li><strong>Process:</strong> Compute, format, or decide using that data (e.g., building a personalized greeting).</li>
+          <li><strong>Output:</strong> Display the result to the user (e.g., <code>print("Hello,", name)</code>).</li>
+        </ol>
+        Try the interactive <strong>IPO Simulator</strong> in Component 2 above to test 4 real-world examples!`;
+      }
+
+      if (q.includes('loop') || q.includes('for ') || q.includes('while') || q.includes('range')) {
+        return `<strong><code>for</code> Loops vs. <code>while</code> Loops:</strong>
+        <ul class="list-disc pl-5 mt-1.5 space-y-1">
+          <li>Use a <strong><code>for</code> loop</strong> when you know how many times to repeat (e.g., 1 to 10 with <code>range(1, 11)</code>).</li>
+          <li>Use a <strong><code>while</code> loop</strong> when you want to repeat <em>until</em> a condition becomes <code>False</code>.</li>
+        </ul>
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto"># for loop (fixed count)\nfor i in range(1, 4):\n    print("For step:", i)\n\n# while loop (condition-based)\ncount = 3\nwhile count > 0:\n    print("Countdown:", count)\n    count -= 1</pre>`;
+      }
+
+      if (q.includes('function') || q.includes('def ') || q.includes('return') || q.includes('parameter')) {
+        return `<strong>Python Functions (<code>def</code>, Parameters, and <code>return</code>):</strong><br>
+        Functions let you package reusable logic so you don't repeat code. Parameters accept inputs, and <code>return</code> sends back the result:
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">def greet_student(name, course):\n    return f"Welcome {name} to {course}!"\n\nmessage = greet_student("Sam", "Python 101")\nprint(message)</pre>`;
+      }
+
+      if (q.includes('if') || q.includes('elif') || q.includes('else') || q.includes('conditional')) {
+        return `<strong>Conditional Statements (<code>if</code>, <code>elif</code>, <code>else</code>):</strong><br>
+        Conditionals let your program branch based on True/False comparisons (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>):
+        <pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">age = 19\nif age >= 18:\n    print("Eligible to vote")\nelse:\n    print("Not yet eligible")</pre>`;
+      }
+
+      if (q.includes('pdlc') || q.includes('life cycle') || q.includes('flowchart') || q.includes('algorithm') || q.includes('stages')) {
+        return `<strong>Program Development Life Cycle (PDLC) &amp; Flowcharts:</strong><br>
+        Building reliable software follows 7 structured stages: <strong>1. Problem Identification</strong> → <strong>2. Problem Analysis</strong> → <strong>3. Algorithm Design</strong> → <strong>4. Flowchart Development</strong> → <strong>5. Coding</strong> → <strong>6. Testing &amp; Debugging</strong> → <strong>7. Documentation &amp; Maintenance</strong>.<br><br>
+        In flowcharts: <strong>Ovals</strong> mark Start/End, <strong>Parallelograms</strong> show Input/Output, <strong>Rectangles</strong> show Processes, and <strong>Diamonds</strong> represent True/False Decisions.`;
+      }
+
+      // 4. Check if user pasted a Python code snippet
+      const snippetAnalysis = analyzeUserPythonSnippet(userMsg);
+      if (snippetAnalysis) return snippetAnalysis;
+
+      // 5. General helpful fallback
+      return `I can help you master Chapter 11 and Python programming! Try asking me about:
+      <ul class="list-disc pl-5 mt-1.5 space-y-1">
+        <li><strong>Concepts:</strong> Variables, data types, operators, IPO model, PDLC stages, or flowcharts.</li>
+        <li><strong>Control Flow:</strong> <code>if/elif/else</code>, <code>for</code> vs. <code>while</code> loops, or writing <code>def</code> functions.</li>
+        <li><strong>Debugging:</strong> Paste a line of Python code or ask about <code>TypeError</code>, <code>SyntaxError</code>, or <code>IndentationError</code>.</li>
+        <li><strong>Exercises:</strong> Step-by-step hints for Personalized Greeting, Calculator, Grade Calculator, Even/Odd, or Multiplication Table.</li>
+      </ul>`;
+    }
+
+    async function getChatbotReply(userMsg) {
+      const apiKey = safeGetStorage('pydev_gemini_key', '').trim();
+      if (apiKey) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `You are a friendly, concise Python Programming Tutor for an introductory computer science student studying Chapter 11 (Program Development). Answer clearly with short Python examples where helpful.\n\nStudent question: ${userMsg}`
+                }]
+              }]
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) {
+              return escapeHtml(txt)
+                .replace(/```python\n([\s\S]*?)```/g, '<pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">$1</pre>')
+                .replace(/```\n?([\s\S]*?)```/g, '<pre class="mt-2 p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs overflow-x-auto">$1</pre>')
+                .replace(/`([^`]+)`/g, '<code class="bg-slate-200/80 px-1 rounded text-indigo-800">$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            }
+          }
+        } catch (e) {
+          // Gracefully fall back to built-in tutor engine
+        }
+      }
+      return generateTutorResponse(userMsg);
+    }
+
+    function appendChatMessage(role, htmlContent) {
+      chatHistory.push({ role, htmlContent });
+      const feed = document.getElementById('chat-messages');
+      const isUser = role === 'user';
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+      wrapper.innerHTML = `
+        <div class="max-w-[85%] sm:max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${isUser ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}">
+          <div class="text-[11px] font-bold mb-1 ${isUser ? 'text-indigo-200' : 'text-indigo-600'}">${isUser ? 'You' : 'PyDev AI Tutor'}</div>
+          <div>${htmlContent}</div>
+        </div>
+      `;
+      feed.appendChild(wrapper);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function resetChatWelcome() {
+      document.getElementById('chat-messages').innerHTML = '';
+      chatHistory.length = 0;
+      appendChatMessage('bot', 'Hi! I\'m your <strong>PyDev AI Tutor</strong>. Ask me anything about Program Development (PDLC), Input–Process–Output, Python syntax, loops, functions, errors, or click one of the 5 quick-test questions above to see me in action!');
+    }
+
+    function refreshApiKeyStatus() {
+      const saved = safeGetStorage('pydev_gemini_key', '').trim();
+      const label = document.getElementById('chat-mode-label');
+      if (saved) {
+        label.textContent = 'Active: Live Gemini API (Client Key)';
+        label.className = 'text-xs font-semibold text-indigo-700';
+      } else {
+        label.textContent = 'Active: Built-in Intelligent Python Tutor';
+        label.className = 'text-xs font-semibold text-emerald-700';
+      }
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Component 1: PDLC
+      renderPdlc();
+
+      // Component 2: IPO Simulator
+      document.querySelectorAll('.ipo-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderIpoScenario(btn.dataset.ipo));
+      });
+      document.getElementById('ipo-try-editor-btn').addEventListener('click', () => {
+        if (lastIpoComputed) sendCodeToMainEditor(lastIpoComputed.code, lastIpoComputed.stdin);
+      });
+      renderIpoScenario('greeting');
+
+      // Component 3: Main Python Editor
+      document.querySelectorAll('.editor-preset').forEach(btn => {
+        btn.addEventListener('click', () => loadEditorPreset(btn.dataset.preset));
+      });
+      loadEditorPreset('greeting');
+
+      document.getElementById('editor-reset-btn').addEventListener('click', () => {
+        loadEditorPreset(currentPresetKey);
+        document.getElementById('main-code-output').textContent = 'Editor reset to starter code. Click "Run Code" to execute.';
+      });
+      document.getElementById('editor-clear-btn').addEventListener('click', () => {
+        document.getElementById('main-code-output').textContent = '';
+      });
+      document.getElementById('editor-run-btn').addEventListener('click', async () => {
+        const outEl = document.getElementById('main-code-output');
+        const code = document.getElementById('main-code-editor').value;
+        const stdin = document.getElementById('main-stdin').value;
+        outEl.textContent = 'Running Python...';
+        const res = await runPythonCode(code, stdin);
+        let text = res.output || '';
+        if (res.error) text += (text ? '\n\n' : '') + `[${res.error}]`;
+        if (!text) text = '(Program finished with no output)';
+        outEl.textContent = text;
+      });
+
+      // Component 4: Fundamentals
+      renderFundamentals();
+
+      // Component 5: Exercises
+      loadActiveExercise();
+      document.getElementById('ex-hint-btn').addEventListener('click', () => {
+        document.getElementById('ex-hint-box').classList.toggle('hidden');
+      });
+      document.getElementById('ex-solution-btn').addEventListener('click', () => {
+        const ex = EXERCISES[activeExIdx];
+        document.getElementById('ex-code-editor').value = ex.solution;
+        exUserCode[ex.id] = ex.solution;
+      });
+      document.getElementById('ex-reset-btn').addEventListener('click', () => {
+        const ex = EXERCISES[activeExIdx];
+        document.getElementById('ex-code-editor').value = ex.starter;
+        document.getElementById('ex-stdin').value = ex.sampleIn;
+        exUserCode[ex.id] = ex.starter;
+        document.getElementById('ex-output').textContent = 'Exercise reset. Click "Run & Test" when ready.';
+        document.getElementById('ex-feedback').classList.add('hidden');
+      });
+      document.getElementById('ex-run-btn').addEventListener('click', async () => {
+        const ex = EXERCISES[activeExIdx];
+        const code = document.getElementById('ex-code-editor').value;
+        const stdin = document.getElementById('ex-stdin').value;
+        exUserCode[ex.id] = code;
+        const outEl = document.getElementById('ex-output');
+        const fb = document.getElementById('ex-feedback');
+        outEl.textContent = 'Running...';
+        const res = await runPythonCode(code, stdin);
+        const fullOut = res.error ? `${res.output}\n[${res.error}]`.trim() : (res.output || '(No output)');
+        outEl.textContent = fullOut;
+
+        fb.classList.remove('hidden');
+        if (!res.error && ex.check(res.output || '', stdin)) {
+          exCompleted.add(ex.id);
+          safeSetStorage('pydev_ex_done', JSON.stringify(Array.from(exCompleted)));
+          fb.className = 'rounded-xl p-3 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+          fb.textContent = `Passed! Your output matches the expected result for ${ex.title} (Engine: ${res.engine}).`;
+          const badge = document.getElementById('ex-status-badge');
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+          badge.textContent = 'Passed';
+          renderExerciseTabs();
+        } else {
+          fb.className = 'rounded-xl p-3 text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+          fb.textContent = res.error
+            ? `Error detected: ${res.error}. Check your syntax or click Hint.`
+            : 'Output did not match expected criteria yet. Compare with Expected Output or click Hint.';
+        }
+      });
+
+      // Component 6: Flowchart
+      document.querySelectorAll('.flow-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          flowMode = btn.dataset.flow;
+          document.querySelectorAll('.flow-mode-btn').forEach(b => {
+            const act = b.dataset.flow === flowMode;
+            b.className = `flow-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition ${act ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+          });
+          document.getElementById('flow-input-label').textContent = flowMode === 'evenodd' ? 'Test Integer:' : 'Test Score (0–100):';
+          document.getElementById('flow-test-input').value = flowMode === 'evenodd' ? '14' : '85';
+          initFlowchart();
+        });
+      });
+      document.getElementById('flow-test-input').addEventListener('input', initFlowchart);
+      document.getElementById('flow-step-btn').addEventListener('click', () => {
+        stopFlowAuto();
+        advanceFlowStep();
+      });
+      document.getElementById('flow-auto-btn').addEventListener('click', () => {
+        initFlowchart();
+        advanceFlowStep();
+        flowTimer = setInterval(() => {
+          if (flowStepIdx >= flowSteps.length - 1) stopFlowAuto();
+          else advanceFlowStep();
+        }, 1100);
+      });
+      document.getElementById('flow-reset-btn').addEventListener('click', initFlowchart);
+      initFlowchart();
+
+      // Component 7: Videos
+      document.querySelectorAll('.video-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeVideoTopic = btn.dataset.topic;
+          document.querySelectorAll('.video-filter-btn').forEach(b => {
+            const act = b.dataset.topic === activeVideoTopic;
+            b.className = `video-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${act ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+          });
+          renderVideos();
+        });
+      });
+      renderVideos();
+
+      // Component 8: Quiz
+      renderQuiz();
+      const restartQuiz = () => {
+        quizAnswers = {};
+        updateQuizStats();
+        renderQuiz();
+      };
+      document.getElementById('quiz-restart-btn').addEventListener('click', restartQuiz);
+      document.getElementById('quiz-summary-restart').addEventListener('click', restartQuiz);
+
+      // Component 9: Chatbot
+      resetChatWelcome();
+      refreshApiKeyStatus();
+      document.getElementById('chat-settings-toggle').addEventListener('click', () => {
+        document.getElementById('chat-api-drawer').classList.toggle('hidden');
+      });
+      document.getElementById('chat-api-save-btn').addEventListener('click', () => {
+        const val = document.getElementById('chat-api-key-input').value.trim();
+        safeSetStorage('pydev_gemini_key', val);
+        refreshApiKeyStatus();
+        document.getElementById('chat-api-drawer').classList.add('hidden');
+      });
+      document.getElementById('chat-api-remove-btn').addEventListener('click', () => {
+        safeSetStorage('pydev_gemini_key', '');
+        document.getElementById('chat-api-key-input').value = '';
+        refreshApiKeyStatus();
+      });
+      document.getElementById('chat-clear-btn').addEventListener('click', resetChatWelcome);
+
+      async function handleSendChat(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+        appendChatMessage('user', escapeHtml(trimmed));
+        document.getElementById('chat-input').value = '';
+        const replyHtml = await getChatbotReply(trimmed);
+        appendChatMessage('bot', replyHtml);
+      }
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleSendChat(document.getElementById('chat-input').value);
+      });
+      document.querySelectorAll('.chat-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleSendChat(btn.textContent));
+      });
+
+      // Render Lucide icons & start Pyodide background load
+      if (window.lucide) lucide.createIcons();
+      initPyodide();
+    });
+  </script>
+</body>
+</html>
